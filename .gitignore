@@ -1,6 +1,10 @@
 # Zola static site build outputs
 /public/**
 
+# 제출용 PDF와 PDF에만 넣는 실제 전화번호 (tools/pdf/make-pdfs.sh)
+/*.pdf
+/.resume-phone
+
 # External content that may contain copyrighted material - not for redistribution.
 /external-sources
 
