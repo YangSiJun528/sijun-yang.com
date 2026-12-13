@@ -652,6 +652,13 @@ footer li {
     margin-top: var(--size-sm);
 }
 
+.resume-footnote {
+    margin-top: var(--size-3xl);
+    padding-top: var(--size-md);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+}
+
 .resume-detail-list {
     margin: var(--size-xs) 0 0;
     padding-left: var(--size-xl);
@@ -717,9 +724,29 @@ footer li {
 
 }
 
+/* 제출용 이력서는 A4 한 장에 들어가도록 인쇄할 때만 글자와 여백을 줄인다. */
+@page resume {
+    size: A4 portrait;
+    margin: 0;
+}
+
 @media print {
+    html:has(.resume:not(.portfolio)) {
+        font-size: 12px;
+    }
+
+    body:has(.resume:not(.portfolio)) {
+        page: resume;
+    }
+
     .resume:not(.portfolio) {
         padding-top: var(--size-xl);
+        padding-bottom: 0;
+    }
+
+    .resume-footnote {
+        margin-top: var(--size-xl);
+        break-inside: avoid;
     }
 
     .resume:not(.portfolio) h2 {
@@ -1218,5 +1245,152 @@ footer li {
     .portfolio-project--jungle .portfolio-gallery--architecture {
         margin: 0;
         gap: 6mm;
+    }
+}
+
+/* PDF 안내 문구는 인쇄할 때만 보인다. */
+.portfolio-print-note {
+    display: none;
+}
+
+/*
+ * 포트폴리오 PDF 순서: 첫 장에 소개·프로필과 자격증·학력, 오픈소스를 두 칸으로 두고,
+ * 경력과 프로젝트는 새 쪽에서 시작한다. 웹 화면의 순서는 바꾸지 않는다.
+ */
+@media print {
+    .portfolio-overview {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+        column-gap: 8mm;
+        align-items: start;
+    }
+
+    .portfolio-overview > * {
+        grid-column: 1 / -1;
+    }
+
+    .portfolio-overview > .portfolio-header { grid-row: 1; }
+    .portfolio-overview > #introduction { grid-row: 2; }
+
+    .portfolio-overview .portfolio-profile {
+        margin-block: 3mm 0;
+    }
+
+    .portfolio-overview .portfolio-profile-content {
+        grid-template-columns: 24mm minmax(0, 1fr);
+    }
+
+    .portfolio-overview .portfolio-profile-photo {
+        width: 24mm;
+        height: 24mm;
+    }
+
+    .portfolio-overview > #open-source h3 {
+        margin-top: 3mm;
+    }
+
+    .portfolio-overview > #credentials,
+    .portfolio-overview > #open-source {
+        grid-row: 3;
+        margin-top: 4mm;
+        break-before: auto;
+    }
+
+    .portfolio-overview > #credentials { grid-column: 1; }
+    .portfolio-overview > #open-source { grid-column: 2; }
+
+    .portfolio-overview > .portfolio-print-note {
+        display: block;
+        grid-row: 4;
+        margin-top: 5mm;
+        padding-top: 3mm;
+        border-top: 1px solid var(--color-border-strong);
+        color: var(--color-text-secondary);
+        font-size: 9pt;
+        break-before: auto;
+    }
+
+    .portfolio-overview > #career {
+        grid-row: 5;
+        break-before: page;
+    }
+
+    .portfolio-overview > #projects {
+        grid-row: 6;
+        break-before: page;
+    }
+}
+
+/*
+ * 포트폴리오 PDF의 경력 사례는 회사 이름을 붙인 큰 제목으로 보인다.
+ */
+@media print {
+    .portfolio-career .portfolio-case > h4:first-of-type {
+        margin: 6mm 0 3mm;
+        padding-bottom: 2mm;
+        border-bottom: 1px solid var(--color-border-strong);
+        color: var(--color-primary);
+        font-size: 15pt;
+    }
+
+    .portfolio-career .portfolio-sheet.portfolio-case > h4:first-of-type {
+        margin-top: 0;
+    }
+
+    #instagram .portfolio-case > h4:first-of-type::before,
+    #logging > h4:first-of-type::before {
+        content: "IGOTIN - ";
+    }
+}
+
+/*
+ * Airbridge 소개가 짧아 IGOTIN 소개를 같은 쪽에 이어 두고, IGOTIN 사례는 각각 한 쪽에 둔다.
+ * 프로젝트 소제목은 '주요 기여'와 같은 크기로 맞춘다.
+ */
+@media print {
+    .portfolio-overview > #career {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .portfolio-overview #instagram {
+        display: contents;
+    }
+
+    .portfolio-overview #ab180-current-role { order: 0; }
+    .portfolio-overview #instagram > * { order: 1; }
+    .portfolio-overview #logging {
+        order: 2;
+        break-before: page;
+    }
+
+    .portfolio-overview #instagram > .portfolio-project-header {
+        margin-top: 8mm;
+        break-before: auto;
+    }
+
+    .portfolio-overview #instagram > .portfolio-case {
+        order: 3;
+        break-before: page;
+    }
+
+    .portfolio-overview #instagram > .portfolio-case > h4:first-of-type {
+        margin-top: 0;
+    }
+
+    .portfolio-project h5 {
+        margin: 3mm 0 1.5mm;
+        color: var(--color-text);
+        font-size: 10pt;
+    }
+}
+
+/* 예전 PDF처럼 Instagram 흐름도를 줄여 사례 하나가 한 쪽에 들어가게 한다. */
+@media print {
+    .portfolio-overview #instagram .portfolio-case figure img {
+        width: auto;
+        max-width: 100%;
+        max-height: 88mm;
+        margin-inline: auto;
     }
 }
