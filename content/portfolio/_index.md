@@ -7,7 +7,7 @@ template = "portfolio.html"
 
 <header class="portfolio-header">
 <div>
-<h1 class="main-title">안녕하세요, 백엔드 엔지니어 양시준입니다.</h1>
+<h1 class="main-title">안녕하세요, 소프트웨어 엔지니어 양시준입니다.</h1>
 </div>
 </header>
 
@@ -333,12 +333,5 @@ Hello, GSM은 광주소프트웨어마이스터고등학교의 신입생 모집�
 <li><h5>크래프톤 정글</h5>SW-AI Lab 12기 <span class="portfolio-caption"><time datetime="2026-03">2026. 03.</time> - <time datetime="2026-10">2026. 10.</time></span></li>
 <li><h5>광주소프트웨어마이스터고등학교</h5>소프트웨어개발과 5기 <span class="portfolio-caption"><time datetime="2021-03">2021. 03.</time> - <time datetime="2024-01">2024. 01.</time></span></li>
 </ul>
-
-</section>
-
-<section class="portfolio-print-note" aria-label="PDF 안내">
-
-이 포트폴리오는 웹사이트를 바탕으로 구성한 PDF입니다.<br>
-이미지 확대와 관련 자료 확인은 웹사이트에서 더 편리하게 이용하실 수 있습니다. ([웹사이트](https://sijun-yang.com/portfolio/))
 
 </section>
