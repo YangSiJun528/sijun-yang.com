@@ -23,7 +23,7 @@ Java와 Kotlin 기반의 Spring Boot를 주요 스택으로, AWS 환경에서 �
 회사에서 동료가 겪는 운영과 개발 과정의 불편을 찾아 개선했고,  
 개인 프로젝트와 오픈소스에서도 실제 사용자가 있는 서비스를 만들고 개선해 왔습니다.
 
-AI 도구를 적극적으로 활용하며, 결과를 검증하고 코드 품질을 책임지는 것을 중요하게 생각합니다.  
+개발과 업무 전반에서 AI 도구를 적극적으로 활용하며, 결과를 검증하고 코드 품질을 책임지는 것을 중요하게 생각합니다.  
 정적 검사와 자동화 테스트를 바탕으로, 사람의 반복적인 개입을 줄이면서도 신뢰할 수 있는 결과를 만들어가고 있습니다.
 
 <section class="portfolio-profile" id="profile" aria-labelledby="profile-heading">
@@ -34,7 +34,6 @@ AI 도구를 적극적으로 활용하며, 결과를 검증하고 코드 품질�
 <li>Email: <a href="mailto:yangsijun5528@gmail.com">yangsijun5528@gmail.com</a></li>
 <li>GitHub: <a href="https://github.com/YangSiJun528" target="_blank" rel="me noopener">@YangSiJun528</a></li>
 <li>LinkedIn: <a href="https://www.linkedin.com/in/sijun-yang/" target="_blank" rel="me noopener">sijun-yang</a></li>
-<li>Hackers' Pub: <a href="https://hackers.pub/@sijun_yang" target="_blank" rel="me noopener">@sijun_yang</a></li>
 </ul>
 </div>
 </section>
@@ -65,46 +64,9 @@ Airbridge는 웹과 앱의 광고 성과를 통합 측정하고, 사용자 행�
 
 <h4 class="portfolio-label">주요 기여</h4>
 
-- AI 에이전트의 리포트 API 활용을 위한 검증 강화와 명세 정비
-- 코드 변경 후 자동 검증에 걸리는 시간을 31% 단축(중앙값 9분 40초 → 6분 40초)
-
-<section class="portfolio-case" aria-label="리포트 API의 하위호환 영향 조사 개선">
-
-#### 리포트 API의 하위호환 영향 조사 개선 {#report-api-impact}
-
-<p class="portfolio-case-summary">반복되는 하위호환 영향 조사와 검증을 돕는 개인용 에이전트 스킬을 개발했습니다.</p>
-
-<figure class="portfolio-diagram portfolio-case-figure">
-<a href="/images/portfolio/portfolio-ab180-agent-flow.png" target="_blank" rel="noopener" title="원본 크기로 보기">
-<img src="/images/portfolio/portfolio-ab180-agent-flow.png" alt="조회 계획을 승인한 뒤 로그와 DB에서 근거를 수집합니다. 변경별 영향을 병렬로 조사하고 별도 에이전트가 재검증합니다. 팀은 조사 결과를 바탕으로 결정하고 테크스펙에 반영합니다." width="2135" height="317" loading="lazy">
-</a>
-<figcaption>하위호환 영향 조사와 검증 흐름 (초안)</figcaption>
-</figure>
-
-<h5 class="portfolio-label">배경과 문제</h5>
-
-리포트 API를 자체 AI 에이전트에서 활용하고 MCP로 제공하기 위해 요청 검증을 강화했습니다. 이때 기존 요청에 미치는 영향도 확인해야 했습니다.
-변경마다 호출 경로와 운영 로그, 저장 데이터를 조사하는 데 많은 시간이 들었습니다.
-
-<h5 class="portfolio-label">개선 과정</h5>
-
-반복되는 조사 절차를 Claude Code 스킬로 정리하고, 조회 결과와 판단 근거를 저장해 재사용하도록 했습니다.
-
-여러 변경에서 필요한 검증 쿼리를 모아 처리하고, 독립적인 조사 작업은 병렬로 실행했습니다.
-판정 결과는 별도 에이전트가 다시 검증하고, 추가 확인이 필요한 근거만 재조회하도록 했습니다.
-
-<h5 class="portfolio-label">결과</h5>
-
-변경별 영향과 근거를 팀에 공유하고, 변경의 진행 여부와 구현 방식을 결정하는 데 활용했습니다.
-이후 결정 기록을 테크스펙에 반영했습니다.
-
-**수치와 사례 보강 예정**
-
-- 조사와 검증에 걸린 시간 [도입 전 ___ → 도입 후 ___]
-- 조회 횟수와 비용 [비교 기준 ___, 개선 결과 ___]
-- 재검증으로 판단을 수정한 사례 [___]
-
-</section>
+- AI 에이전트 활용을 위한 리포트 API 요청 검증 강화와 오류 메시지, API 명세 개선
+- Spring Boot 3.x에서 4.x로 메이저 버전 업그레이드와 마이그레이션 테스트 작성
+- Gradle 빌드 캐시 복구로 PR 테스트 대기 시간 31% 단축(9분 40초 → 6분 40초)
 
 </section>
 
@@ -131,6 +93,7 @@ IGOTIN은 북미 대학생을 위한 캠퍼스 기반 커뮤니티 서비스입�
 
 - 커뮤니티 가입과 승인, 채팅, 알림 등 사용자 기능의 백엔드 API 개발 및 개선
 - 사용자 검색, 신고 처리, 운영 현황 조회 등 관리자 기능 개발 및 개선
+- Slack API와 Google Sheets를 연동한 운영 지표 집계, DB 조회용 MCP 서버 구성 등 사내 업무 자동화
 - Instagram 게시 자동화, 가입 및 활동 통계 집계 등 외부 API 연동과 배치 작업 구현
 - 운영 로그 기반 장애 원인 분석, API 응답 지연과 DB 쿼리 성능 개선
 
@@ -229,7 +192,7 @@ API별, 기간별 p50/p95/p99 처리 시간과 에러율을 비교하는 Athena 
 
 ## 오픈소스 기여
 
-2023년부터 15개 이상의 오픈소스 프로젝트에 50회 이상 기여했습니다.<br>
+2023년부터 18개 오픈소스 프로젝트에 80회 이상 기여했습니다.<br>
 전체 내역은 [GitHub](https://github.com/YangSiJun528/my-oss-contributions)에서 볼 수 있습니다.
 
 ### Spring Initializr <small class="portfolio-repository">(<a href="https://github.com/spring-io/initializr" target="_blank" rel="noopener">github.com/spring-io/initializr</a>)</small>
@@ -242,10 +205,16 @@ Spring 프로젝트의 기본 구조와 의존성, 빌드 설정을 생성하는
 
 ### RustPython <small class="portfolio-repository">(<a href="https://github.com/RustPython/RustPython" target="_blank" rel="noopener">github.com/RustPython/RustPython</a>)</small>
 
-순수 Rust로 구현된 Python 인터프리터 프로젝트입니다.
+Rust로 구현한 Python 인터프리터입니다.
 
 - 오픈소스 컨트리뷰션 아카데미 멘티 활동 (2026. 07. - 2026. 11.)
-- 기여 내역: [#8262](https://github.com/RustPython/RustPython/pull/8262), [#8537](https://github.com/RustPython/RustPython/pull/8537), [#8730](https://github.com/RustPython/RustPython/pull/8730) 등
+- [#8730](https://github.com/RustPython/RustPython/pull/8730) 등 PR 8건 머지, 작업 중 CPython에도 기여([#158100](https://github.com/python/cpython/pull/158100), [#154917](https://github.com/python/cpython/pull/154917))
+
+### Apache Magpie <small class="portfolio-repository">(<a href="https://github.com/apache/magpie" target="_blank" rel="noopener">github.com/apache/magpie</a>)</small> {#apache-magpie}
+
+Apache 프로젝트의 메인테이너 업무를 돕는 에이전트 프레임워크입니다.
+
+- GitHub Discussions 어댑터 추가([#2822](https://github.com/apache/magpie/pull/2822)) 등 PR 9건 머지
 
 </section>
 
@@ -311,7 +280,7 @@ Java, Kotlin, IntelliJ Platform SDK
 
 Bracket Pair Guides는 JetBrains IDE 플러그인으로, 커서가 위치한 스코프에 가로/세로선 시각적 가이드를 제공합니다.
 
-누적 다운로드 750회 이상, 평점 4.6점 이상을 기록했습니다.
+누적 다운로드 850회 이상, 평점 4.6점 이상을 기록했습니다.
 
 ##### 품질 검증을 통한 서비스 안정성 확보
 
@@ -364,5 +333,12 @@ Hello, GSM은 광주소프트웨어마이스터고등학교의 신입생 모집�
 <li><h5>크래프톤 정글</h5>SW-AI Lab 12기 <span class="portfolio-caption"><time datetime="2026-03">2026. 03.</time> - <time datetime="2026-10">2026. 10.</time></span></li>
 <li><h5>광주소프트웨어마이스터고등학교</h5>소프트웨어개발과 5기 <span class="portfolio-caption"><time datetime="2021-03">2021. 03.</time> - <time datetime="2024-01">2024. 01.</time></span></li>
 </ul>
+
+</section>
+
+<section class="portfolio-print-note" aria-label="PDF 안내">
+
+이 포트폴리오는 웹사이트를 바탕으로 구성한 PDF입니다.<br>
+이미지 확대와 관련 자료 확인은 웹사이트에서 더 편리하게 이용하실 수 있습니다. ([웹사이트](https://sijun-yang.com/portfolio/))
 
 </section>
