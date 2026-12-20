@@ -130,7 +130,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-meta"><time datetime="2022-04">2022. 04.</time> - <time datetime="2023-11">2023. 11.</time></span>
 </div>
 <div class="resume-main">광주소프트웨어마이스터고 신입생 입학 지원 서비스</div>
-<div class="resume-main"><span class="resume-project-role">초기 개발부터 백엔드 리드로 참여</span> 2027학년도에도 사용</div>
+<div class="resume-main"><span class="resume-project-role">초기 개발부터 백엔드 리드로 참여</span> 현재도 운영 중</div>
 </li>
 </ul>
 
