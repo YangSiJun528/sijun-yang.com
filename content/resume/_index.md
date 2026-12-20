@@ -23,7 +23,8 @@ template = "resume.html"
 <ul class="resume-summary-list">
 <li>Java, Kotlin, Spring Boot, PostgreSQL 기반 백엔드 서비스 개발 및 AWS 인프라 운영</li>
 <li>DB 설계와 쿼리 튜닝, 로그와 지표를 활용한 성능 분석 및 운영 문제 해결</li>
-<li>AI 에이전트가 정적 분석과 회귀 테스트 결과를 바탕으로 코드를 수정하고 다시 검증할 수 있도록 CI 환경 구축</li>
+<li>firstmate로 Slack 대화를 요약하고 할 일을 정리하며, 개발에는 주로 Codex와 Claude Code를 활용합니다.<br>
+AI가 작성한 코드는 정적 분석과 회귀 테스트를 통과해야 반영되도록 CI 환경을 구축합니다.</li>
 </ul>
 
 ## 경력
