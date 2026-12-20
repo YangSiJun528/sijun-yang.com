@@ -8,7 +8,7 @@ template = "resume.html"
 <header class="resume-header resume-header--compact">
 <div class="resume-heading">
 <h1 class="main-title">양시준</h1>
-<p class="resume-role">소프트웨어 엔지니어</p>
+<p class="resume-role">Software Engineer</p>
 </div>
 <ul class="resume-contact" aria-label="연락처">
 <li><strong>이메일:</strong> <a href="mailto:yangsijun5528@gmail.com">yangsijun5528@gmail.com</a></li>
@@ -23,8 +23,7 @@ template = "resume.html"
 <ul class="resume-summary-list">
 <li>Java, Kotlin, Spring Boot, PostgreSQL 기반 백엔드 서비스 개발 및 AWS 인프라 운영</li>
 <li>DB 설계와 쿼리 튜닝, 로그와 지표를 활용한 성능 분석 및 운영 문제 해결</li>
-<li>Codex와 Claude Code를 활용한 개발, 정적 분석과 테스트를 자동화하는 CI 환경 구축</li>
-<li>AI 에이전트를 업무에 맞게 설정해 배포 후 오류 점검과 리뷰 요청 정리 등 반복 업무 자동화</li>
+<li>Codex와 Claude Code를 개발과 업무 자동화에 활용하고, AI 생성 코드를 정적 분석과 테스트로 자동 검증하는 CI 구축</li>
 </ul>
 
 ## 경력
