@@ -21,9 +21,9 @@ template = "resume.html"
 ## 핵심 역량
 
 <ul class="resume-summary-list">
-<li>Java·Kotlin과 Spring Boot 기반의 백엔드 서비스 개발 및 AWS 환경 운영</li>
+<li>Java, Kotlin, Spring Boot를 활용한 백엔드 서비스 개발 및 AWS 환경 운영</li>
 <li>운영 로그와 SQL을 활용한 API 성능 분석 및 장애 원인 추적</li>
-<li>코드 분석·구현·리뷰에 AI 에이전트를 활용하고 자동화 테스트와 운영 로그로 결과 검증</li>
+<li>코드 분석, 구현, 리뷰에 AI 에이전트를 활용하고 자동화 테스트와 운영 로그로 결과 검증</li>
 </ul>
 
 ## 경력
@@ -41,7 +41,7 @@ template = "resume.html"
 <div class="resume-entry-content">
 
 - 광고 성과 측정 서비스의 리포트 API 5개 영역에서 요청 검증과 오류 응답을 개선했습니다. 운영 로그와 저장된 설정을 대조해 기존 연동에서 쓰는 입력 형식은 유지했습니다.
-- Spring Boot 4와 Jackson 3로 업그레이드하며 운영·검증 환경의 응답을 비교해 직렬화 오류를 수정하고, 배포 후 24시간 동안 서버 오류를 점검했습니다.
+- Spring Boot 4와 Jackson 3로 업그레이드하며 운영 환경과 검증 환경의 응답을 비교해 직렬화 오류를 수정하고, 배포 후 24시간 동안 서버 오류를 점검했습니다.
 
 </div>
 </div>
@@ -113,8 +113,8 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-main"><strong><a href="https://github.com/YangSiJun528/jungle-bell" target="_blank" rel="noopener">Jungle Bell</a></strong></span>
 <span class="resume-meta"><time datetime="2026-03">2026. 03.</time> - <time datetime="2026-10">2026. 10.</time></span>
 </div>
-<div class="resume-main">크래프톤 정글 출석 알림·생활 정보 데스크톱 앱</div>
-<div class="resume-main">개인 · 운영 기간 평균 DAU 25명</div>
+<div class="resume-main">크래프톤 정글의 출석 알림과 생활 정보를 제공하는 앱</div>
+<div class="resume-main">개인 (운영 기간 평균 DAU 25명)</div>
 </li>
 <li>
 <div class="resume-row resume-row--stack">
@@ -122,7 +122,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-meta"><time datetime="2026-08">2026. 08.</time> - 현재</span>
 </div>
 <div class="resume-main">JetBrains IDE에서 괄호의 범위를 표시하는 플러그인</div>
-<div class="resume-main">개인 · <a href="https://plugins.jetbrains.com/plugin/33518-bracket-pair-guides">누적 다운로드 1,000회 이상</a></div>
+<div class="resume-main">개인 (<a href="https://plugins.jetbrains.com/plugin/33518-bracket-pair-guides">누적 다운로드 1,000회 이상</a>)</div>
 </li>
 <li>
 <div class="resume-row resume-row--stack">
@@ -130,7 +130,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-meta"><time datetime="2022-04">2022. 04.</time> - <time datetime="2023-11">2023. 11.</time></span>
 </div>
 <div class="resume-main">광주소프트웨어마이스터고 신입생 입학 지원 서비스</div>
-<div class="resume-main">백엔드 리드 · 본인 인증 및 입학 전형 배치 3종 구현</div>
+<div class="resume-main">초기 개발부터 백엔드 리드로 참여, 후배들이 운영 중</div>
 </li>
 </ul>
 
@@ -148,7 +148,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 
 ## 오픈소스
 
-<p class="resume-oss-summary"><a href="https://github.com/YangSiJun528/my-oss-contributions" target="_blank" rel="noopener">전체 오픈소스 기여 내역</a> (저장소 18개·PR 70건·이슈 19건)</p>
+<p class="resume-oss-summary"><a href="https://github.com/YangSiJun528/my-oss-contributions" target="_blank" rel="noopener">전체 오픈소스 기여 내역</a> <small>(저장소 18개, PR 70건, 이슈 19건)</small></p>
 
 <ul class="resume-list">
 <li>
@@ -160,7 +160,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 </li>
 <li>
 <div class="resume-row resume-row--compact">
-<span class="resume-main"><strong><a href="https://github.com/search?q=repo%3Aspring-io%2Finitializr+author%3AYangSiJun528&type=pullrequests" target="_blank" rel="noopener">Spring Initializr</a></strong> (팀 외 기여 공동 1위)</span>
+<span class="resume-main"><strong><a href="https://github.com/search?q=repo%3Aspring-io%2Finitializr+author%3AYangSiJun528&type=pullrequests" target="_blank" rel="noopener">Spring Initializr</a></strong> (팀 외 기여 1위)</span>
 <span class="resume-meta"><time datetime="2024-09">2024. 09.</time> - 현재</span>
 </div>
 <ul class="resume-detail-list">
@@ -170,10 +170,10 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 </li>
 <li>
 <div class="resume-row resume-row--compact">
-<span class="resume-main"><strong><a href="https://github.com/search?q=repo%3ARustPython%2FRustPython+author%3AYangSiJun528+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">RustPython</a></strong> (OSSCA 멘티)</span>
+<span class="resume-main"><strong><a href="https://github.com/search?q=repo%3ARustPython%2FRustPython+author%3AYangSiJun528+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">RustPython</a></strong> (OSSCA 26 멘티)</span>
 <span class="resume-meta"><time datetime="2026-07">2026. 07.</time> - 현재</span>
 </div>
-<div class="resume-main"><a href="https://github.com/RustPython/RustPython/pull/8730">os.pread·os.pwrite 구현</a> 등 PR 8건 병합</div>
+<div class="resume-main"><a href="https://github.com/RustPython/RustPython/pull/8730">os.pread와 os.pwrite 구현</a> 등 PR 8건 병합</div>
 </li>
 </ul>
 
