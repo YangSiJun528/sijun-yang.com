@@ -69,7 +69,7 @@ template = "resume.html"
 
 ## 기술
 
-Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitHub Actions
+Kotlin, Java, SQL &ensp;|&ensp; Spring Boot, JPA &ensp;|&ensp; PostgreSQL, Redis &ensp;|&ensp; AWS
 
 <div class="two-column-layout">
 <div>
