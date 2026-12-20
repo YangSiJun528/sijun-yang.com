@@ -21,9 +21,10 @@ template = "resume.html"
 ## 핵심 역량
 
 <ul class="resume-summary-list">
-<li>Java, Kotlin, Spring Boot를 활용한 백엔드 서비스 개발 및 AWS 환경 운영</li>
-<li>운영 로그와 SQL을 활용한 API 성능 분석 및 장애 원인 추적</li>
-<li>코드 분석, 구현, 리뷰에 AI 에이전트를 활용하고 자동화 테스트와 운영 로그로 결과 검증</li>
+<li>Java, Kotlin, Spring Boot, PostgreSQL 기반 백엔드 서비스 개발 및 AWS 인프라 운영</li>
+<li>DB 설계와 쿼리 튜닝, 로그와 지표를 활용한 성능 분석 및 운영 문제 해결</li>
+<li>Codex와 Claude Code를 활용한 개발, 정적 분석과 테스트를 자동화하는 CI 환경 구축</li>
+<li>AI 에이전트를 업무에 맞게 설정해 배포 후 오류 점검과 리뷰 요청 정리 등 반복 업무 자동화</li>
 </ul>
 
 ## 경력
