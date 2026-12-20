@@ -69,12 +69,7 @@ template = "resume.html"
 
 ## 기술
 
-<ul class="resume-summary-list">
-<li>Kotlin, Java, SQL</li>
-<li>Spring Boot, JPA</li>
-<li>PostgreSQL, Redis</li>
-<li>AWS</li>
-</ul>
+Kotlin, Java, SQL, Spring Boot, JPA, PostgreSQL, Redis, AWS
 
 <div class="two-column-layout">
 <div>
