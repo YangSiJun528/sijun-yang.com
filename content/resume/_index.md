@@ -114,7 +114,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-meta"><time datetime="2026-03">2026. 03.</time> - <time datetime="2026-10">2026. 10.</time></span>
 </div>
 <div class="resume-main">크래프톤 정글의 출석 알림과 생활 정보를 제공하는 앱</div>
-<div class="resume-main">개인 (운영 기간 평균 DAU 25명)</div>
+<div class="resume-main"><span class="resume-project-role">개인 프로젝트</span> 운영 기간 평균 DAU 25명</div>
 </li>
 <li>
 <div class="resume-row resume-row--stack">
@@ -122,7 +122,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-meta"><time datetime="2026-08">2026. 08.</time> - 현재</span>
 </div>
 <div class="resume-main">JetBrains IDE에서 괄호의 범위를 표시하는 플러그인</div>
-<div class="resume-main">개인 (<a href="https://plugins.jetbrains.com/plugin/33518-bracket-pair-guides">누적 다운로드 1,000회 이상</a>)</div>
+<div class="resume-main"><span class="resume-project-role">개인 프로젝트</span> <a href="https://plugins.jetbrains.com/plugin/33518-bracket-pair-guides">누적 다운로드 1,000회 이상</a></div>
 </li>
 <li>
 <div class="resume-row resume-row--stack">
@@ -130,7 +130,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-meta"><time datetime="2022-04">2022. 04.</time> - <time datetime="2023-11">2023. 11.</time></span>
 </div>
 <div class="resume-main">광주소프트웨어마이스터고 신입생 입학 지원 서비스</div>
-<div class="resume-main">초기 개발부터 백엔드 리드로 참여, 후배들이 운영 중</div>
+<div class="resume-main"><span class="resume-project-role">초기 개발부터 백엔드 리드로 참여</span> 2027학년도에도 사용</div>
 </li>
 </ul>
 
@@ -163,6 +163,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-main"><strong><a href="https://github.com/search?q=repo%3Aspring-io%2Finitializr+author%3AYangSiJun528&type=pullrequests" target="_blank" rel="noopener">Spring Initializr</a></strong> (팀 외 기여 1위)</span>
 <span class="resume-meta"><time datetime="2024-09">2024. 09.</time> - 현재</span>
 </div>
+<div class="resume-main">의존성을 선택해 Spring Boot 프로젝트를 만드는 도구</div>
 <ul class="resume-detail-list">
 <li>Kotlin JPA 엔티티를 위한 All-Open 설정 지원 (<a href="https://github.com/spring-io/initializr/pull/1576" target="_blank" rel="noopener">#1576</a>)</li>
 <li>프로젝트 설정 파일의 YAML 형식 지원 (<a href="https://github.com/spring-io/initializr/pull/1682" target="_blank" rel="noopener">#1682</a>)</li>

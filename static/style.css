@@ -500,7 +500,7 @@ footer li {
 }
 
 .resume-summary-list > li + li {
-    margin-top: 2px;
+    margin-top: 0.125rem;
 }
 
 .resume-identity {
@@ -611,7 +611,7 @@ footer li {
 
 .resume-entry-content {
     min-width: 0;
-    margin-top: var(--size-sm);
+    margin-top: var(--size-xs);
 }
 
 .resume .resume-entry-content > :first-child {
@@ -632,12 +632,26 @@ footer li {
 }
 
 .resume .resume-entry-content li + li {
-    margin-top: var(--list-line-height-reduction);
+    margin-top: 0.125rem;
 }
 
 .resume-list {
     padding-left: 0;
     list-style: none;
+}
+
+.resume:not(.portfolio) .resume-list > li + li:not(.resume-row) {
+    margin-top: var(--size-md);
+}
+
+.resume:not(.portfolio) .resume-list > li > .resume-main {
+    line-height: 1.4;
+}
+
+.resume-project-role {
+    padding-right: var(--size-sm);
+    margin-right: var(--size-xs);
+    border-right: 1px solid var(--color-border-strong);
 }
 
 .resume h2:has(+ .resume-oss-summary) {
@@ -649,7 +663,7 @@ footer li {
 }
 
 .resume-oss-summary + .resume-list {
-    margin-top: var(--size-sm);
+    margin-top: var(--size-md);
 }
 
 .resume-footnote {
@@ -660,9 +674,13 @@ footer li {
 }
 
 .resume-detail-list {
-    margin: var(--size-xs) 0 0;
+    margin: 0.125rem 0 0;
     padding-left: var(--size-xl);
     font-size: var(--font-size-sm);
+}
+
+.resume-detail-list > li + li {
+    margin-top: 0;
 }
 
 @media screen and (max-width: 42rem) {
