@@ -114,7 +114,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-meta"><time datetime="2026-03">2026. 03.</time> - <time datetime="2026-10">2026. 10.</time></span>
 </div>
 <div class="resume-main">크래프톤 정글 출석 알림·생활 정보 데스크톱 앱</div>
-<div class="resume-main">기획·개발·운영 전담 · 사용자 40명 이상</div>
+<div class="resume-main">개인 · 운영 기간 평균 DAU 25명</div>
 </li>
 <li>
 <div class="resume-row resume-row--stack">
@@ -122,7 +122,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-meta"><time datetime="2026-08">2026. 08.</time> - 현재</span>
 </div>
 <div class="resume-main">JetBrains IDE에서 괄호의 범위를 표시하는 플러그인</div>
-<div class="resume-main">개발·배포 전담 · <a href="https://plugins.jetbrains.com/plugin/33518-bracket-pair-guides">누적 다운로드 1,000회 이상</a></div>
+<div class="resume-main">개인 · <a href="https://plugins.jetbrains.com/plugin/33518-bracket-pair-guides">누적 다운로드 1,000회 이상</a></div>
 </li>
 <li>
 <div class="resume-row resume-row--stack">
@@ -148,7 +148,7 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 
 ## 오픈소스
 
-<p class="resume-oss-summary"><a href="https://github.com/YangSiJun528/my-oss-contributions" target="_blank" rel="noopener">전체 오픈소스 기여 내역</a></p>
+<p class="resume-oss-summary"><a href="https://github.com/YangSiJun528/my-oss-contributions" target="_blank" rel="noopener">전체 오픈소스 기여 내역</a> (저장소 18개·PR 70건·이슈 19건)</p>
 
 <ul class="resume-list">
 <li>
@@ -156,15 +156,11 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 <span class="resume-main"><strong><a href="https://github.com/search?q=repo%3Aapache%2Fmagpie+author%3AYangSiJun528&type=pullrequests" target="_blank" rel="noopener">Apache Magpie</a></strong></span>
 <span class="resume-meta"><time datetime="2026-12">2026. 12.</time> - 현재</span>
 </div>
-<div class="resume-main">오픈소스 메인테이너의 업무를 돕는 AI 에이전트 도구</div>
-<ul class="resume-detail-list">
-<li>GitHub Discussions 조회 어댑터 구현 (<a href="https://github.com/apache/magpie/pull/2822">#2822</a>)</li>
-<li>보고서 공유 대상이 바뀌면 에이전트가 사용자 승인을 다시 받는지 확인하는 테스트 추가 (<a href="https://github.com/apache/magpie/pull/2801">#2801</a>)</li>
-</ul>
+<div class="resume-main">이슈 분류와 코드 리뷰를 돕는 AI 에이전트 스킬 모음</div>
 </li>
 <li>
 <div class="resume-row resume-row--compact">
-<span class="resume-main"><strong><a href="https://github.com/search?q=repo%3Aspring-io%2Finitializr+author%3AYangSiJun528&type=pullrequests" target="_blank" rel="noopener">Spring Initializr</a></strong></span>
+<span class="resume-main"><strong><a href="https://github.com/search?q=repo%3Aspring-io%2Finitializr+author%3AYangSiJun528&type=pullrequests" target="_blank" rel="noopener">Spring Initializr</a></strong> (팀 외 기여 공동 1위)</span>
 <span class="resume-meta"><time datetime="2024-09">2024. 09.</time> - 현재</span>
 </div>
 <ul class="resume-detail-list">
@@ -174,10 +170,10 @@ Java, Kotlin, Python, SQL, Spring Boot, JPA, PostgreSQL, MySQL, Redis, AWS, GitH
 </li>
 <li>
 <div class="resume-row resume-row--compact">
-<span class="resume-main"><strong><a href="https://github.com/search?q=repo%3ARustPython%2FRustPython+author%3AYangSiJun528+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">RustPython</a></strong></span>
+<span class="resume-main"><strong><a href="https://github.com/search?q=repo%3ARustPython%2FRustPython+author%3AYangSiJun528+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">RustPython</a></strong> (OSSCA 멘티)</span>
 <span class="resume-meta"><time datetime="2026-07">2026. 07.</time> - 현재</span>
 </div>
-<div class="resume-main">OSSCA 멘티 · <a href="https://github.com/RustPython/RustPython/pull/8730">os.pread·os.pwrite 구현</a> 등 PR 8건 병합</div>
+<div class="resume-main"><a href="https://github.com/RustPython/RustPython/pull/8730">os.pread·os.pwrite 구현</a> 등 PR 8건 병합</div>
 </li>
 </ul>
 
