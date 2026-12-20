@@ -24,6 +24,7 @@ template = "resume.html"
 <li>Java, Kotlin, Spring Boot, PostgreSQL 기반 백엔드 서비스 개발 및 AWS 인프라 운영</li>
 <li>DB 설계와 쿼리 튜닝, 로그와 지표를 활용한 성능 분석 및 운영 문제 해결</li>
 <li>Codex와 Claude Code를 중심으로 업무 전반에 AI를 활용하고, 개발 시 정적 검사와 테스트로 코드 품질 검증</li>
+<li>지속적인 오픈소스 기여와 개인 프로젝트 개발을 통한 기술 역량 확장</li>
 </ul>
 
 ## 경력
