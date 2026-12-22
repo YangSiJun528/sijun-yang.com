@@ -42,7 +42,7 @@ template = "resume.html"
 <div class="resume-entry-content">
 
 - Kotlin과 Spring Boot로 광고 성과 리포트 API를 개발하며, 온콜과 사내 Go 스터디에 참여하고 있습니다.
-- 고객사의 호출 패턴을 분석해 공개 API의 하위 호환성을 유지하면서 요청 검증과 오류 처리를 개선했습니다.
+- 공개 API의 하위 호환성을 유지하면서 요청 검증과 오류 처리를 개선했습니다.
 - API 서버와 워커의 Spring Boot를 3.x에서 4.x로 업그레이드하며 호환성 문제를 해결하고 운영 환경에 배포했습니다.
 
 </div>
