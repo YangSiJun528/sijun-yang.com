@@ -41,9 +41,9 @@ template = "resume.html"
 </div>
 <div class="resume-entry-content">
 
-- Kotlin과 Spring Boot로 광고 성과 리포트 API와 비동기 워커를 유지보수하며, 온콜에도 참여하고 있습니다.
-- AI 에이전트가 공개 API를 활용하기 쉽도록 요청 검증, 오류 메시지, API 명세를 개선했습니다.
-- Spring Boot를 3.x에서 4.x로 업그레이드하며 호환성 문제를 해결하고 운영 환경에 배포했습니다.
+- Kotlin과 Spring Boot 기반 광고 성과 리포트 API와 비동기 워커를 유지보수하며 온콜에도 참여하고 있습니다.
+- AI 에이전트가 공개 API를 활용하기 쉽도록 요청 검증을 강화하고 오류 메시지와 API 명세를 개선했습니다.
+- Spring Boot를 3.x에서 4.x로 업그레이드하고, 레거시 서버의 웹훅과 메일 발송 기능 이관을 맡았습니다.
 
 </div>
 </div>
