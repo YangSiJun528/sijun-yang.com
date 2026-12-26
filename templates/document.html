@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article class="document{% if current_content.extra.layout %} {{ current_content.extra.layout }}{% endif %}">
+    {% if current_content.extra.pdf %}
+    <a class="document-download" href="{{ current_content.extra.pdf }}" download>PDF 다운로드</a>
+    {% endif %}
+    {{ current_content.content | safe }}
+</article>
+{% endblock content %}

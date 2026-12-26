@@ -2,7 +2,11 @@
 aliases = ["/ko/portfolio/"]
 title = "포트폴리오"
 description = ""
-template = "portfolio.html"
+template = "document.html"
+
+[extra]
+layout = "portfolio"
+pdf = "/portfolio/sijun-yang-portfolio.pdf"
 +++
 
 <section class="portfolio-sheet" id="introduction" aria-label="소개와 AB180 경력">

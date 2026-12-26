@@ -2,7 +2,11 @@
 aliases = ["/ko/resume/"]
 title = "이력서"
 description = ""
-template = "resume.html"
+template = "document.html"
+
+[extra]
+layout = "resume"
+pdf = "/resume/sijun-yang-resume.pdf"
 +++
 
 <header class="resume-header resume-header--compact">

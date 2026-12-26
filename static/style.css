@@ -491,23 +491,40 @@ footer li {
 }
 
 /* ===========================================
-   Resume and portfolio
+   Documents
    =========================================== */
 
-.resume,
-.portfolio {
+.document {
     padding-top: var(--size-4xl);
+    word-break: keep-all;
     overflow-wrap: anywhere;
 }
 
-.portfolio .main-title {
+.document > :is(h1, h2, h3):first-child,
+.document .main-title {
     margin-top: 0;
 }
 
-.resume h2,
-.portfolio h2 {
+.document h2 {
     padding-bottom: var(--size-sm);
     border-bottom: 1px solid var(--color-border-strong);
+}
+
+.document > h3,
+.document h5,
+.portfolio-label {
+    margin: var(--size-xl) 0 var(--size-sm);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+}
+
+.document p {
+    text-wrap: pretty;
+}
+
+:where(.document) li + li {
+    margin-top: var(--size-xs);
 }
 
 .document-download {
@@ -571,11 +588,6 @@ footer li {
 
 .resume-summary-list {
     margin: 0;
-}
-
-.resume-summary-list li + li,
-.resume-entry-content li + li {
-    margin-top: var(--size-xs);
 }
 
 .two-column-layout {
@@ -677,15 +689,10 @@ footer li {
 .portfolio {
     --entry-gap: var(--size-4xl);
     padding-bottom: var(--size-4xl);
-    word-break: keep-all;
 }
 
 .portfolio-sheet + .portfolio-sheet {
     margin-top: var(--size-5xl);
-}
-
-.portfolio-overview p {
-    text-wrap: pretty;
 }
 
 .portfolio-sheet > h2:first-child,
@@ -693,10 +700,6 @@ footer li {
 .portfolio-plot h5,
 .portfolio-screenshot h6 {
     margin-top: 0;
-}
-
-.portfolio-overview li + li {
-    margin-top: var(--size-xs);
 }
 
 .portfolio-profile h2 {
@@ -723,7 +726,7 @@ footer li {
 }
 
 .portfolio-profile-links a,
-.portfolio-overview small {
+.portfolio small {
     margin-left: var(--size-xs);
 }
 
@@ -756,7 +759,7 @@ footer li {
 }
 
 .portfolio-meta,
-.portfolio-overview small,
+.portfolio small,
 .portfolio figcaption,
 .portfolio-figure-title {
     font-size: var(--font-size-sm);
@@ -764,12 +767,12 @@ footer li {
     color: var(--color-text-secondary);
 }
 
-.portfolio-overview small {
+.portfolio small {
     display: inline-block;
     font-weight: var(--font-weight-normal);
 }
 
-.portfolio-overview span[aria-hidden] {
+.portfolio span[aria-hidden] {
     margin-inline: var(--size-xs);
     color: var(--color-primary-disabled);
 }
@@ -778,18 +781,6 @@ footer li {
     display: inline-block;
     margin-left: var(--size-sm);
     color: var(--color-text-tertiary);
-}
-
-.portfolio-label,
-.portfolio h5 {
-    margin-bottom: var(--size-sm);
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text);
-}
-
-.portfolio-label {
-    margin-top: var(--size-xl);
 }
 
 .portfolio-app {
@@ -822,7 +813,8 @@ footer li {
     text-wrap: balance;
 }
 
-.portfolio-overview figcaption {
+.portfolio-flow figcaption,
+.portfolio-app figcaption {
     text-align: center;
 }
 
@@ -930,8 +922,7 @@ footer li {
    =========================================== */
 
 @media screen and (max-width: 42rem) {
-    .resume,
-    .portfolio {
+    .document {
         padding-top: var(--size-3xl);
     }
 
@@ -957,12 +948,11 @@ footer li {
         text-align: left;
     }
 
-    .portfolio .main-title,
-    .portfolio h2 {
+    :where(.document) :is(h1, h2) {
         font-size: var(--font-size-2xl);
     }
 
-    .portfolio h3 {
+    :where(.document) h3 {
         font-size: var(--font-size-xl);
     }
 
@@ -1010,7 +1000,7 @@ footer li {
         padding-left: var(--size-3xl);
     }
 
-    .portfolio h5 {
+    .document :is(h3, h5) {
         text-wrap: balance;
     }
 
@@ -1034,7 +1024,7 @@ footer li {
     margin: 12mm 0 10mm;
 }
 
-@page portfolio {
+@page document {
     size: A4 portrait;
     margin: 13mm 15mm;
 
@@ -1064,26 +1054,47 @@ footer li {
         display: none;
     }
 
-    .resume,
-    .portfolio {
+    html:has(.document) {
+        font-size: 11pt;
+        scrollbar-gutter: auto;
+    }
+
+    body:has(.document) {
+        page: document;
+        display: block;
+        min-height: 0;
+        background: white;
+    }
+
+    body:has(.document) .width-wrapper {
+        max-width: none;
         padding: 0;
     }
 
+    .document {
+        padding: 0;
+        line-height: 1.6;
+    }
+
+    .document :is(h1, h2, h3, h4, h5, h6),
+    .resume-row,
+    .portfolio-project-header {
+        break-after: avoid;
+    }
+
+    .document figure,
     .resume-row,
     .portfolio-project-header,
-    .portfolio figure,
     .portfolio-gallery--screens {
         break-inside: avoid;
     }
 
-    .resume-row,
-    .resume h2,
-    .portfolio-project-header,
-    .portfolio :is(h2, h3, h4, h5, h6) {
-        break-after: avoid;
+    .document > h3 + ul {
+        margin-block: var(--size-sm);
+        font-size: var(--font-size-sm);
     }
 
-    /* Scale rem-based typography and spacing together for each document. */
+    /* Preserve the compact, single-page resume. */
     html:has(.resume) {
         font-size: 9pt;
     }
@@ -1092,30 +1103,19 @@ footer li {
         page: resume;
     }
 
+    .resume {
+        max-width: var(--max-width);
+        margin-inline: auto;
+        line-height: 1.7;
+    }
+
     .resume h2 {
         margin-block: var(--size-lg) var(--size-md);
     }
 
-    html:has(.portfolio) {
-        font-size: 11pt;
-        scrollbar-gutter: auto;
-    }
-
-    body:has(.portfolio) {
-        page: portfolio;
-        display: block;
-        min-height: 0;
-        background: white;
-    }
-
-    body:has(.portfolio) .width-wrapper {
-        max-width: none;
-        padding: 0;
-    }
-
+    /* Each portfolio topic starts a new sheet. */
     .portfolio {
         --entry-gap: var(--size-2xl);
-        line-height: 1.6;
     }
 
     .portfolio-sheet + .portfolio-sheet {
@@ -1141,7 +1141,7 @@ footer li {
         margin-block: var(--size-lg);
     }
 
-    .portfolio figure img {
+    .document figure img {
         max-height: 200mm;
         object-fit: contain;
     }
