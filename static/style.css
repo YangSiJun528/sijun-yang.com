@@ -798,6 +798,27 @@ footer li {
 
 }
 
+.document-download {
+    float: right;
+    margin: var(--size-xs) 0 var(--size-sm) var(--size-lg);
+    font-size: var(--font-size-sm);
+}
+
+@media screen and (max-width: 42rem) {
+    .document-download {
+        float: none;
+        display: block;
+        width: fit-content;
+        margin: 0 0 var(--size-md) auto;
+    }
+}
+
+@media print {
+    .document-download {
+        display: none;
+    }
+}
+
 /* Portfolio layout shares the global heading scale. */
 .portfolio {
     --portfolio-section-gap: var(--size-6xl);
@@ -807,49 +828,6 @@ footer li {
 
 .portfolio h2 {
     margin: var(--portfolio-section-gap) 0 var(--size-2xl);
-}
-
-.portfolio-header {
-    padding-bottom: var(--size-2xl);
-}
-
-.portfolio-header .main-title {
-    color: var(--color-primary);
-}
-
-.portfolio-profile {
-    margin-block: var(--portfolio-section-gap);
-}
-
-.portfolio-profile-content {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    align-items: center;
-    gap: var(--size-3xl);
-}
-
-.portfolio-profile h2 {
-    margin-top: 0;
-    padding-bottom: 0;
-    border-bottom: 0;
-}
-
-.portfolio-profile-links {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.portfolio-profile-links li + li {
-    margin-top: var(--size-sm);
-}
-
-.portfolio-profile-photo {
-    width: 12rem;
-    height: 12rem;
-    object-fit: contain;
-    object-position: center;
-    transform: scale(0.8);
 }
 
 .portfolio-project-header {
@@ -878,13 +856,6 @@ footer li {
     margin: 0 0 var(--size-xs);
 }
 
-.portfolio-overview .portfolio-project-header p {
-    margin: var(--size-xs) 0 0;
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-sm);
-    line-height: 1.5;
-}
-
 .portfolio .portfolio-logo {
     flex-shrink: 0;
     width: 4rem;
@@ -894,11 +865,6 @@ footer li {
 
 .portfolio-logo--ab180 {
     border-radius: var(--size-sm);
-}
-
-.portfolio-repository {
-    font-size: var(--font-size-sm);
-    font-weight: normal;
 }
 
 .portfolio-detail-toolbar {
@@ -1011,48 +977,9 @@ footer li {
     margin-top: var(--portfolio-section-gap);
 }
 
-.portfolio-project + .portfolio-project {
-    margin-top: var(--size-5xl);
-}
-
-.portfolio-project :is(h4, h5, h6) {
-    color: var(--color-text);
-}
-
-.portfolio-gallery--architecture {
-    grid-template-columns: 3fr 7fr;
-}
-
 .portfolio-sheet--service .portfolio-screenshot img {
     width: auto;
     max-width: 100%;
-}
-
-.portfolio-case-summary {
-    margin-bottom: var(--size-2xl);
-}
-
-.portfolio-case li {
-    line-height: 1.55;
-}
-
-.portfolio-case-part-title {
-    margin-block: var(--size-3xl) var(--size-lg);
-    color: inherit;
-    break-after: avoid;
-}
-
-.portfolio-case-part + .portfolio-case-part {
-    margin-top: var(--size-4xl);
-}
-
-.portfolio-case figure > a {
-    display: block;
-    cursor: zoom-in;
-}
-
-.portfolio-career .portfolio-case-figure {
-    margin-block: var(--size-3xl);
 }
 
 @media screen {
@@ -1066,29 +993,7 @@ footer li {
         --portfolio-section-gap: var(--size-5xl);
     }
 
-    .portfolio-profile-content {
-        grid-template-columns: 1fr;
-        gap: var(--size-2xl);
-    }
-
-    .portfolio-profile-photo {
-        width: 9rem;
-        height: 9rem;
-    }
-
     .portfolio-gallery {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media screen {
-    .portfolio-overview {
-        --portfolio-section-gap: var(--size-5xl);
-    }
-}
-
-@media screen and (max-width: 62rem) {
-    .portfolio-overview .portfolio-gallery--diagrams {
         grid-template-columns: 1fr;
     }
 }
@@ -1131,35 +1036,6 @@ footer li {
         display: none;
     }
 
-    .portfolio-header {
-        padding-bottom: 3mm;
-    }
-
-    .portfolio-header .main-title {
-        margin: 0;
-        font-size: 22pt;
-    }
-
-    .portfolio-header .resume-role {
-        margin: 0;
-        font-size: 10pt;
-    }
-
-    .portfolio-profile {
-        margin-block: 5mm;
-        break-inside: avoid;
-    }
-
-    .portfolio-profile-content {
-        grid-template-columns: 30mm minmax(0, 1fr);
-        gap: 6mm;
-    }
-
-    .portfolio-profile-photo {
-        width: 30mm;
-        height: 30mm;
-    }
-
     .portfolio h2 {
         margin: 4mm 0 2mm;
         font-size: 14pt;
@@ -1188,8 +1064,7 @@ footer li {
         margin-block: 2mm;
     }
 
-    .portfolio :is(figcaption, .portfolio-figure-title, .portfolio-caption, .portfolio-repository, .resume-contact),
-    .portfolio-overview .portfolio-project-header p {
+    .portfolio :is(figcaption, .portfolio-figure-title, .portfolio-caption, .resume-contact) {
         font-size: 9pt;
     }
 
@@ -1226,204 +1101,474 @@ footer li {
         break-before: page;
     }
 
-    .portfolio-sheet--current-role + .portfolio-sheet {
-        margin-top: 5mm;
-        break-before: auto;
-    }
-
     .portfolio-sheet > :first-child,
     .portfolio-project-header :is(h2, h3) {
         margin-top: 0;
     }
 
-    .portfolio-project {
-        break-inside: avoid;
-    }
-
-    .portfolio-project + .portfolio-project {
-        margin-top: 5mm;
-    }
-
     .portfolio-admin-screens figure + figure {
         margin-top: 4mm;
     }
+}
 
-    .portfolio-case-part-title {
-        font-size: 10.5pt;
+/* Portfolio overview. Keep the five topics in reading order on screen and on paper. */
+.portfolio-overview {
+    --portfolio-section-gap: var(--size-5xl);
+    word-break: keep-all;
+}
+
+.portfolio-overview .main-title,
+.portfolio-overview .portfolio-sheet > h2:first-child,
+.portfolio-repo h3,
+.portfolio-app .portfolio-label,
+.portfolio-plot h5 {
+    margin-top: 0;
+}
+
+.portfolio-overview p {
+    text-wrap: pretty;
+}
+
+.portfolio-overview h5 {
+    color: var(--color-text);
+}
+
+.portfolio-overview li + li {
+    margin-top: var(--size-xs);
+}
+
+.portfolio-profile h2 {
+    margin: var(--size-3xl) 0 var(--size-md);
+    padding: 0;
+    border: 0;
+    font-size: var(--font-size-2xl);
+}
+
+.portfolio-profile-content {
+    display: flex;
+    align-items: center;
+    gap: var(--size-3xl);
+}
+
+.portfolio-profile-photo {
+    width: 7.5rem;
+    height: auto;
+}
+
+.portfolio-profile-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.portfolio-profile-links a {
+    margin-left: var(--size-xs);
+}
+
+.portfolio-overview small,
+.portfolio-meta {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+.portfolio-overview small {
+    display: inline-block;
+    padding-left: var(--size-xs);
+}
+
+.portfolio-meta span[aria-hidden="true"],
+.portfolio-overview small span[aria-hidden="true"] {
+    margin-inline: var(--size-xs);
+    color: var(--color-primary-disabled);
+}
+
+.portfolio-date {
+    display: inline-block;
+    margin-left: var(--size-sm);
+    color: var(--color-text-tertiary);
+}
+
+.portfolio-continuation,
+.portfolio-flow ol {
+    display: none;
+}
+
+.portfolio-flow figcaption,
+.portfolio-app figcaption {
+    text-align: center;
+    text-wrap: balance;
+}
+
+.portfolio-channel {
+    display: grid;
+    grid-template-columns: 4.5rem 3rem minmax(0, 1fr);
+    gap: 0 var(--size-lg);
+    align-items: center;
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-secondary);
+}
+
+.portfolio-channel + .portfolio-channel {
+    margin-top: var(--size-md);
+}
+
+.portfolio-channel strong {
+    grid-row: span 2;
+    color: var(--color-text);
+    font-size: var(--font-size-md);
+}
+
+.portfolio-bar {
+    display: flex;
+    gap: var(--size-sm);
+    align-items: center;
+    white-space: nowrap;
+    color: var(--color-primary-activation);
+}
+
+/* Both series share the same scale. Reserve space for the numeric label. */
+.portfolio-bar::before {
+    content: "";
+    width: calc((100% - 4rem) * var(--seconds) / 8);
+    height: 0.9em;
+    background: #adbcca;
+}
+
+.portfolio-bar:last-child {
+    font-weight: bold;
+}
+
+.portfolio-bar:last-child::before {
+    background: var(--color-primary);
+}
+
+.portfolio-repo,
+.portfolio-overview .portfolio-project-header:not(:first-of-type) {
+    margin-top: var(--size-4xl);
+}
+
+.portfolio-repo h3 {
+    margin-bottom: var(--size-xs);
+}
+
+.portfolio-repo .portfolio-label,
+#projects .portfolio-label:not(:first-child) {
+    margin-top: var(--size-xl);
+}
+
+.portfolio-app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: var(--size-3xl);
+    align-items: center;
+    margin-block: var(--size-2xl);
+}
+
+.portfolio-app p:last-child,
+.portfolio-app figure {
+    margin: 0;
+}
+
+@media screen and (max-width: 42rem) {
+    .portfolio-overview .main-title {
+        font-size: var(--font-size-2xl);
     }
 
-    .portfolio-career .portfolio-case-figure {
-        margin-block: 3mm;
+    .portfolio-overview h2 {
+        font-size: var(--font-size-2xl);
     }
 
-    .portfolio-case-part + .portfolio-case-part {
-        margin-top: 5mm;
+    .portfolio-overview h3 {
+        font-size: var(--font-size-xl);
     }
 
-    .portfolio-project--jungle .portfolio-gallery--architecture {
-        margin: 0;
-        gap: 6mm;
+    .portfolio-overview h3 small {
+        display: block;
+        margin-top: var(--size-xs);
+        padding: 0;
+    }
+
+    .portfolio-overview .portfolio-logo {
+        width: 2.75rem;
+        height: 2.75rem;
+    }
+
+    .portfolio-overview .portfolio-project-header,
+    .portfolio-profile-content {
+        gap: var(--size-md);
+    }
+
+    .portfolio-profile-content {
+        flex-wrap: wrap;
+    }
+
+    .portfolio-profile-photo {
+        width: 4.25rem;
+        flex-shrink: 0;
+    }
+
+    .portfolio-profile-links {
+        font-size: var(--font-size-sm);
+    }
+
+    .portfolio-app {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: var(--size-lg);
+    }
+
+    .portfolio-app figure {
+        max-width: 15rem;
+    }
+
+    .portfolio-flow figcaption a {
+        display: block;
+        margin-top: var(--size-xs);
+    }
+
+    .portfolio-overview h5 {
+        text-wrap: balance;
+    }
+
+    .portfolio-flow img {
+        display: none;
+    }
+
+    .portfolio-flow ol {
+        display: block;
+        padding: var(--size-lg) var(--size-md) var(--size-lg) var(--size-4xl);
+        background: #eef4fb;
+        font-size: var(--font-size-sm);
+    }
+
+    .portfolio-channel {
+        grid-template-columns: 3rem 2.75rem minmax(0, 1fr);
+        column-gap: var(--size-sm);
+    }
+
+    .portfolio-channel strong {
+        font-size: inherit;
     }
 }
 
-/*
- * 포트폴리오 PDF 순서: 첫 장에 소개·프로필과 자격증·학력, 오픈소스를 두 칸으로 두고,
- * 경력과 프로젝트는 새 쪽에서 시작한다. 웹 화면의 순서는 바꾸지 않는다.
- */
+@page portfolio-overview {
+    size: A4 portrait;
+    margin: 13.7mm 15.7mm 15mm;
+
+    @bottom-left {
+        content: "sijun-yang.com";
+        font: 12.5px system-ui, sans-serif;
+        color: #666b72;
+    }
+
+    @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font: 12.5px system-ui, sans-serif;
+        color: #666b72;
+    }
+}
+
 @media print {
+    body:has(.portfolio-overview) {
+        page: portfolio-overview;
+    }
+
     .portfolio-overview {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
-        column-gap: 8mm;
-        align-items: start;
+        font-size: 15.6px;
+        line-height: 1.63;
+        letter-spacing: -0.012em;
+        line-break: strict;
     }
 
-    .portfolio-overview > * {
-        grid-column: 1 / -1;
+    .portfolio-overview :is(p, ul, h1, h2, h3, h4, h5, figure) {
+        margin: 0;
     }
 
-    .portfolio-overview > .portfolio-header { grid-row: 1; }
-    .portfolio-overview > #introduction { grid-row: 2; }
-
-    .portfolio-overview .portfolio-profile {
-        margin-block: 3mm 0;
+    .portfolio-overview :is(h1, h2, h3, h4, h5) {
+        line-height: 1.34;
+        letter-spacing: -0.022em;
     }
 
-    .portfolio-overview .portfolio-profile-content {
-        grid-template-columns: 24mm minmax(0, 1fr);
+    .portfolio-overview .main-title {
+        margin-bottom: 17px;
+        font-size: 29px;
     }
 
-    .portfolio-overview .portfolio-profile-photo {
-        width: 24mm;
-        height: 24mm;
+    .portfolio-overview h2 {
+        padding-bottom: 6px;
+        border-color: #a1aab4;
+        margin-bottom: 18px;
+        font-size: 26px;
     }
 
-    .portfolio-overview > #open-source h3 {
-        margin-top: 3mm;
+    .portfolio-overview h3 {
+        font-size: 22.5px;
+        margin-bottom: 4px;
     }
 
-    .portfolio-overview > #credentials,
-    .portfolio-overview > #open-source {
-        grid-row: 3;
-        margin-top: 4mm;
-        break-before: auto;
+    .portfolio-overview h4 {
+        margin: 24px 0 9px;
+        font-size: 19.5px;
     }
 
-    .portfolio-overview > #credentials { grid-column: 1; }
-    .portfolio-overview > #open-source { grid-column: 2; }
-
-    .portfolio-overview > #career {
-        grid-row: 5;
-        break-before: page;
+    .portfolio-overview h5,
+    .portfolio-overview .portfolio-label {
+        margin: 17px 0 7px;
+        font-size: 16.6px;
     }
 
-    .portfolio-overview > #projects {
-        grid-row: 6;
-        break-before: page;
-    }
-}
-
-/*
- * 포트폴리오 PDF의 경력 사례는 회사 이름을 붙인 큰 제목으로 보인다.
- */
-@media print {
-    .portfolio-career .portfolio-case > h4:first-of-type {
-        margin: 6mm 0 3mm;
-        padding-bottom: 2mm;
-        border-bottom: 1px solid var(--color-border-strong);
-        color: var(--color-primary);
-        font-size: 15pt;
+    .portfolio-overview p + p,
+    .portfolio-overview ul + p {
+        margin-top: 10px;
     }
 
-    .portfolio-career .portfolio-sheet.portfolio-case > h4:first-of-type {
-        margin-top: 0;
+    .portfolio-overview ul {
+        margin-top: 7px;
+        padding-left: 22px;
     }
 
-    #instagram .portfolio-case > h4:first-of-type::before,
-    #logging > h4:first-of-type::before {
-        content: "IGOTIN - ";
+    .portfolio-overview li {
+        line-height: 1.56;
+        padding-left: 1px;
     }
-}
 
-/*
- * Airbridge 소개가 짧아 IGOTIN 소개와 성능 진단 사례를 같은 쪽에 이어 두고, Instagram 사례는 새 쪽에 둔다.
- * 프로젝트 소제목은 '주요 기여'와 같은 크기로 맞춘다.
- */
-@media print {
-    .portfolio-overview > #career {
+    .portfolio-overview li::marker {
+        font-size: 0.84em;
+    }
+
+    .portfolio-overview :is(.portfolio-meta, small, figcaption) {
+        font-size: 13.7px;
+        line-height: 1.46;
+        letter-spacing: -0.005em;
+    }
+
+    #introduction > p:nth-child(-n+3) {
+        text-wrap: balance;
+    }
+
+    #introduction h4 {
+        margin-top: 20px;
+    }
+
+    #introduction .portfolio-label {
+        margin-top: 15px;
+    }
+
+    .portfolio-profile h2 {
+        font-size: 23px;
+        margin: 19px 0 9px;
+        padding: 0;
+    }
+
+    .portfolio-profile-content {
+        gap: 26px;
+        padding-left: 6px;
+    }
+
+    .portfolio-profile-photo {
+        width: 106px;
+    }
+
+    .portfolio-profile .portfolio-profile-links {
+        margin: 0;
+        padding: 0;
+        font-size: 14.8px;
+    }
+
+    .portfolio-profile-links li + li {
+        margin-top: 2px;
+    }
+
+    #career {
+        margin: 23px 0 15px;
+    }
+
+    .portfolio-overview .portfolio-project-header {
+        gap: 17px;
+        margin-bottom: 11px;
+    }
+
+    .portfolio-overview .portfolio-logo {
+        width: 58px;
+        height: 58px;
+    }
+
+    .portfolio-overview .portfolio-flow {
+        margin: 19px 0 20px;
+    }
+
+    #instagram > p:last-child {
+        font-size: 14px;
+    }
+
+    .portfolio-continuation {
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        gap: 14px;
     }
 
-    .portfolio-overview #instagram {
-        display: contents;
+    .portfolio-continuation .portfolio-logo {
+        width: 46px;
+        height: 46px;
     }
 
-    .portfolio-overview #ab180-current-role { order: 0; }
-    .portfolio-overview #instagram > * { order: 1; }
-    .portfolio-overview #logging {
-        order: 2;
-        margin-top: 1mm;
-        margin-bottom: 0;
-        padding-bottom: 0;
-        break-before: auto;
+    .portfolio-continuation h3 {
+        font-size: 21.5px;
+        margin-bottom: 2px;
     }
 
-    .portfolio-overview #logging > :last-child {
-        margin-bottom: 0;
+    #logging h4 {
+        margin-top: 30px;
     }
 
-    /* 경력 소개와 성능 진단 사례가 한 쪽에 들어가도록 이 쪽의 문단과 목록 간격만 줄인다. */
-    .portfolio-overview #ab180-current-role :is(p, li),
-    .portfolio-overview #instagram > p,
-    .portfolio-overview #instagram > ul > li,
-    .portfolio-overview #logging :is(p, li) {
-        margin-block: 0.25em;
+    #logging > h5 {
+        margin-top: 24px;
     }
 
-    .portfolio-overview :is(#ab180-current-role, #instagram) .portfolio-logo {
-        width: 3.2rem;
-        height: 3.2rem;
+    .portfolio-overview .portfolio-plot {
+        margin: 21px 0 26px;
     }
 
-    .portfolio-overview #logging > h4:first-of-type {
-        margin: 0 0 2mm;
+    .portfolio-plot h5 {
+        margin: 0 0 10px;
     }
 
-    .portfolio-overview :is(#ab180-current-role, #logging) .portfolio-label,
-    .portfolio-overview #instagram > .portfolio-label {
-        margin: 0.7em 0 0.25em;
+    .portfolio-channel {
+        font-size: 14px;
+        line-height: 22px;
     }
 
-    .portfolio-overview #instagram > .portfolio-project-header {
-        margin-top: 2mm;
-        padding-top: 2.5mm;
-        border-top: 1px solid var(--color-border-strong);
-        break-before: auto;
+    .portfolio-repo {
+        margin-top: 30px;
     }
 
-    .portfolio-overview #instagram > .portfolio-case {
-        order: 3;
-        break-before: page;
+    .portfolio-repo .portfolio-meta {
+        margin-bottom: 9px;
     }
 
-    .portfolio-overview #instagram > .portfolio-case > h4:first-of-type {
+    .portfolio-repo li + li {
+        margin-top: 9px;
+    }
+
+    #projects .portfolio-project-header:not(:first-of-type) {
+        margin-top: 27px;
+    }
+
+    #projects .portfolio-logo {
+        width: 54px;
+        height: 54px;
+    }
+
+    .portfolio-app {
+        grid-template-columns: 1fr 176px;
+        gap: 22px;
+        margin: 16px 0;
+    }
+
+    .portfolio-app .portfolio-label {
         margin-top: 0;
-    }
-
-    .portfolio-project h5 {
-        margin: 3mm 0 1.5mm;
-        color: var(--color-text);
-        font-size: 10pt;
-    }
-}
-
-/* 예전 PDF처럼 Instagram 흐름도를 줄여 사례 하나가 한 쪽에 들어가게 한다. */
-@media print {
-    .portfolio-overview #instagram .portfolio-case figure img {
-        width: auto;
-        max-width: 100%;
-        max-height: 88mm;
-        margin-inline: auto;
     }
 }

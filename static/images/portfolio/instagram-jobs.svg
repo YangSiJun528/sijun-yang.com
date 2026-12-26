@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 169" width="675" height="169">
+  <title>Instagram 게시 작업을 등록하고 실행하는 과정</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 6 6" refX="6" refY="3" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#657e99"/>
+    </marker>
+  </defs>
+  <g fill="#eef4fb" stroke="#849fb9">
+    <rect x="1" y="2" width="123" height="54" rx="4"/>
+    <rect x="173" y="2" width="111" height="54" rx="4"/>
+    <rect x="333" y="2" width="145" height="54" rx="4"/>
+    <rect x="527" y="2" width="147" height="54" rx="4"/>
+  </g>
+  <g fill="#f5f8fb" stroke="#9cafc1">
+    <rect x="1" y="124" width="134" height="42" rx="3"/>
+    <rect x="177" y="124" width="139" height="42" rx="3"/>
+    <rect x="359" y="124" width="139" height="42" rx="3"/>
+    <rect x="541" y="124" width="133" height="42" rx="3"/>
+  </g>
+  <g stroke="#657e99" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
+    <path d="M124 29H172"/><path d="M284 29H332"/><path d="M478 29H526"/><path d="M527 42H479"/>
+    <path d="M228 56V79H62V57" stroke-dasharray="4 3"/>
+    <path d="M601 56V109H68V123"/>
+    <path d="M135 145H176"/><path d="M316 145H358"/><path d="M498 145H540"/>
+  </g>
+  <g text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#283545">
+    <text x="62.5" y="24">관리자</text><text x="228.5" y="24">관리 API</text>
+    <text x="405.5" y="24">PostgreSQL</text><text x="600.5" y="24">워커</text>
+    <g font-size="13" font-weight="400" fill="#455970">
+      <text x="62.5" y="43">게시 요청</text><text x="228.5" y="43">작업 등록</text>
+      <text x="405.5" y="43">작업 상태와 오류</text><text x="600.5" y="43">db-scheduler</text>
+      <text x="145" y="97">등록 후 바로 응답</text><text x="534" y="98">단계별 실행</text>
+    </g>
+    <text x="68" y="150">한도 확인</text><text x="246.5" y="150">스토리 게시</text>
+    <text x="428.5" y="150">피드 게시</text><text x="607.5" y="150">상태 갱신</text>
+  </g>
+</svg>
