@@ -9,12 +9,16 @@ layout = "portfolio"
 pdf = "/portfolio/sijun-yang-portfolio.pdf"
 +++
 
-<section class="portfolio-sheet" id="introduction" aria-label="소개와 AB180 경력">
-<h1 class="main-title">안녕하세요, 백엔드 엔지니어 양시준입니다.</h1>
+<section class="portfolio-sheet portfolio-sheet--intro" id="introduction" aria-label="소개와 AB180 경력">
+<h1 class="main-title">안녕하세요, 소프트웨어 엔지니어 양시준입니다.</h1>
 
-Kotlin과 Java로 백엔드를 개발합니다. 동료들이 같은 불편을 반복해서 겪는 걸 보면 직접 도구를 만들어 해결하는 편입니다.
+Java와 Kotlin 기반의 Spring Boot를 주요 스택으로, AWS 환경에서 백엔드를 개발해 왔습니다. 요구사항 확인부터 설계와 구현, 운영 도구 개선과 장애 대응까지 서비스 운영과 밀접한 업무를 경험했습니다.
 
-첫 직장에서 2년 가까이 일한 뒤, 제가 쓴 코드가 컴퓨터 안에서 어떻게 실행되는지 더 깊이 공부하고 싶었습니다. 크래프톤 정글에서 교육용 운영체제 Pintos를 구현할 때는 함수 호출 순서를 따라가기 어려워 [커널 상태를 기록하는 도구](https://github.com/giteunyeol/PIntos_VM_Week11_12/pull/150)를 만들어 팀원들과 공유했습니다.
+실무에서 AI로 구현 비용이 낮아지는 것을 경험하며, 기술적 판단과 검증이 더 중요하다고 느꼈습니다. 크래프톤 정글에서 자료구조와 알고리즘을 학습하고 Pintos를 구현하며, 이를 뒷받침할 CS 기본기를 다졌습니다.
+
+개발의 의미는 기술로 사람들에게 실질적인 가치를 제공하는 것이라고 생각합니다. 회사에서 동료가 겪는 운영과 개발 과정의 불편을 찾아 개선했고, 개인 프로젝트와 오픈소스에서도 실제 사용자가 있는 서비스를 만들고 개선해 왔습니다.
+
+개발과 업무 전반에서 AI 도구를 적극적으로 활용하며, 결과를 검증하고 코드 품질을 책임지는 것을 중요하게 생각합니다. 정적 검사와 자동화 테스트를 바탕으로, 사람의 반복적인 개입을 줄이면서도 신뢰할 수 있는 결과를 만들어가고 있습니다.
 
 <section class="portfolio-profile" id="profile" aria-labelledby="profile-heading">
 <h2 id="profile-heading">프로필</h2>

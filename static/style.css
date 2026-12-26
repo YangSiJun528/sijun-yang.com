@@ -1123,6 +1123,15 @@ footer li {
         break-before: page;
     }
 
+    .portfolio-sheet--intro {
+        font-size: 10.5pt;
+        line-height: 1.5;
+    }
+
+    .portfolio-sheet--intro > :is(p, ul) {
+        margin-block: var(--size-sm);
+    }
+
     .portfolio-continuation {
         display: flex;
         align-items: center;
