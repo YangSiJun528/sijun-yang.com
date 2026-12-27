@@ -12,13 +12,11 @@ pdf = "/portfolio/sijun-yang-portfolio.pdf"
 <section class="portfolio-sheet portfolio-sheet--intro" id="introduction" aria-label="소개와 AB180 경력">
 <h1 class="main-title">안녕하세요, 소프트웨어 엔지니어 양시준입니다.</h1>
 
-Java와 Kotlin 기반의 Spring Boot를 주요 스택으로, AWS 환경에서 백엔드를 개발해 왔습니다. 요구사항 확인부터 설계와 구현, 운영 도구 개선과 장애 대응까지 서비스 운영과 밀접한 업무를 경험했습니다.
+Java와 Kotlin, Spring Boot를 중심으로 백엔드를 개발해 왔습니다. 개발의 가치는 기술을 통해 사람들의 불편을 해결하는 데 있다고 생각합니다. 이를 위해 업무 영역에 구애받지 않고 필요한 기술을 익히며, 직접 서비스를 기획하고 개발하고 운영하는 경험을 쌓아 왔습니다.
 
-실무에서 AI로 구현 비용이 낮아지는 것을 경험하며, 기술적 판단과 검증이 더 중요하다고 느꼈습니다. 크래프톤 정글에서 자료구조와 알고리즘을 학습하고 Pintos를 구현하며, 이를 뒷받침할 CS 기본기를 다졌습니다.
+실무에서 AI를 활용하며 구현 비용이 낮아질수록 기술적 판단과 검증의 중요성이 커진다고 느꼈습니다. 판단의 기반이 되는 CS 기본기를 다지고자 크래프톤 정글에 참여했으며, 이후 더 큰 규모의 서비스와 개발 조직을 경험하고자 AB180에 합류했습니다.
 
-개발의 의미는 기술로 사람들에게 실질적인 가치를 제공하는 것이라고 생각합니다. 회사에서 동료가 겪는 운영과 개발 과정의 불편을 찾아 개선했고, 개인 프로젝트와 오픈소스에서도 실제 사용자가 있는 서비스를 만들고 개선해 왔습니다.
-
-개발과 업무 전반에서 AI 도구를 적극적으로 활용하며, 결과를 검증하고 코드 품질을 책임지는 것을 중요하게 생각합니다. 정적 검사와 자동화 테스트를 바탕으로, 사람의 반복적인 개입을 줄이면서도 신뢰할 수 있는 결과를 만들어가고 있습니다.
+고등학생 때부터 오픈소스 기여와 개인 프로젝트를 꾸준히 이어오고 있습니다. 지금까지 18개 오픈소스 저장소에 기여했으며, 개발 과정에서 느낀 불편을 해결하기 위해 만든 IDE 플러그인은 누적 다운로드 1,000회를 넘겼습니다.
 
 <section class="portfolio-profile" id="profile" aria-labelledby="profile-heading">
 <h2 id="profile-heading">프로필</h2>
@@ -41,7 +39,7 @@ Java와 Kotlin 기반의 Spring Boot를 주요 스택으로, AWS 환경에서 �
 <h3>Airbridge - (주)에이비일팔공</h3>
 <div class="portfolio-meta"><a target="_blank" rel="noopener" href="https://www.airbridge.io/">Website</a> <span aria-hidden="true">|</span> <a target="_blank" rel="noopener" href="https://www.linkedin.com/company/airbridge-hq/">LinkedIn</a><br>
 Backend Engineer Intern (Foundation Squad) <span class="portfolio-date">2026. 10. - 현재</span><br>
-Kotlin, Spring Boot, MySQL, Snowflake, Luft, Kubernetes, AWS</div>
+Kotlin, Spring Boot, MySQL, AWS</div>
 </div>
 </header>
 
@@ -51,13 +49,13 @@ Airbridge는 웹과 앱의 광고 성과를 측정하고 사용자 행동을 분
 
 - 광고 성과 리포트 API와 비동기 워커 유지보수, 백엔드 온콜 참여
 - AI 에이전트가 공개 API를 활용하기 쉽도록 요청 검증과 오류 메시지, API 명세 개선
-- Spring Boot 4 업그레이드와 운영 배포, 레거시 서버의 웹훅과 메일 발송 기능 이관 담당
+- Spring Boot 4 업그레이드 및 운영 배포, 레거시 서버의 메일 발송 기능 이관
 
 #### 공개 API의 요청 검증과 하위 호환성
 
-리포트 API 5개 영역의 검증 규칙을 정리했습니다. 최근 호출이 없는 고객도 이전에 저장한 조건으로 리포트를 조회할 수 있어 운영 로그와 저장된 설정을 함께 확인했습니다.
+리포트 API 5개 영역의 검증 규칙을 정리하며 운영 로그와 저장된 설정을 대조했습니다. 정렬 조건을 여러 개 보내는 요청은 기존 고객이 그 형식을 쓰지 않는 리포트에서만 거절했습니다.
 
-정렬 조건을 여러 개 보내는 요청은 사용 기록이 없는 리포트에서만 거절했습니다. 고객사가 매일 쓰던 리포트에서는 기존 동작을 유지했습니다. AI 에이전트가 잘못된 입력을 식별할 수 있도록 오류 응답에 필드와 이유를 담고 API 명세에 필드별 입력 조건을 적었습니다.
+오류 응답에는 잘못된 필드와 이유를, API 명세에는 필드별 입력 조건을 적었습니다. 지표 목록이 에이전트의 처리 한도를 넘어 필요한 필드만 반환하는 옵션을 추가했습니다. 기본 응답은 유지하고, 옵션을 적용한 응답은 기존의 약 4분의 1로 줄였습니다.
 
 #### Spring Boot 3에서 4로 업그레이드
 
@@ -65,7 +63,7 @@ Airbridge는 웹과 앱의 광고 성과를 측정하고 사용자 행동을 분
 
 </section>
 
-<section class="portfolio-sheet" id="instagram" aria-label="IGOTIN 경력과 Instagram 게시 자동화">
+<section class="portfolio-sheet" id="igotin-career" aria-label="IGOTIN 경력과 운영 도구 개선">
 
 <header class="portfolio-project-header" id="igotin">
 <img class="portfolio-logo" src="/images/portfolio/portfolio-igotin-logo.png" alt="IGOTIN">
@@ -82,91 +80,66 @@ IGOTIN은 북미 대학생을 위한 캠퍼스 기반 커뮤니티 서비스입�
 <h4 class="portfolio-label">주요 기여</h4>
 
 - 커뮤니티 가입과 승인, 채팅, 알림 등 사용자 기능의 백엔드 API 개발
-- 사용자 검색, 신고 처리, 운영 현황 조회 등 관리자 기능 개발
-- Instagram 게시 자동화, 가입과 활동 통계 집계 등 외부 API 연동과 배치 작업 구현
-- 운영 로그 분석과 API 성능 개선 (게시글 등록 p95, 세 채널 모두 5초 이상 → 0.6초 미만)
+- 사용자 검색, 신고 처리, 대학별 운영 현황 조회 등 관리자 기능 개발
+- 가입과 활동 통계 집계, 일일 통계 보고 자동화
+- Instagram 게시 자동화와 실패한 작업의 복구를 위한 백엔드 설계 및 구현
 
-#### Instagram 게시 자동화와 실패한 작업 복구 {#instagram-upload}
+#### 대학별 미처리 업무 조회
 
-학생의 자기소개를 학교별 Instagram 계정에 올리다 오류가 나면 운영팀은 어디까지 게시됐는지 개발자에게 물어봐야 했습니다. 운영자가 직접 작업을 재개할 수 있도록 처리 방식을 바꾸자고 제안했습니다. **백엔드 설계부터 구현과 배포까지 주도했습니다.**
+여러 대학의 커뮤니티를 관리하는 운영팀은 어디에 처리할 일이 남았는지 확인해야 했습니다. 신고와 채팅, Instagram 게시 요청 건수를 대학별로 집계하고, 관리자 대시보드에서 **조치가 필요한 대학만 조회할 수 있도록** API에 필터를 추가했습니다.
 
-<figure class="portfolio-flow">
-<img src="/images/portfolio/instagram-jobs.svg" width="675" height="169" alt="관리 API는 PostgreSQL에 작업을 등록하고 바로 응답합니다. 워커는 한도를 확인하고 스토리와 피드를 차례로 게시한 다음 작업 상태를 갱신합니다.">
-<ol>
-<li>관리자가 관리 API에 게시를 요청합니다.</li>
-<li>API는 PostgreSQL에 작업을 등록하고 바로 응답합니다.</li>
-<li>워커가 한도를 확인한 뒤 스토리와 피드를 차례로 게시하고 작업 상태를 갱신합니다.</li>
-</ol>
-<figcaption>Instagram 게시 작업을 등록하고 실행하는 과정 &nbsp; <a href="/images/portfolio/portfolio-instagram-task-flow.png">상세 흐름도</a></figcaption>
-</figure>
+#### 일일 통계 집계와 마케터의 데이터 조회 지원
 
-<h5>게시 요청과 실제 작업 분리</h5>
+**정기 보고**&nbsp; 가입, 재방문, 결제, 게시 활동을 매일 집계해 전체 통계와 대학별 통계를 저장했습니다. 기존에 Slack으로 보내던 일일 통계를 Google Sheets에도 자동으로 기록하고, 시트에서 일부 지표가 누락되던 문제를 고쳤습니다.
 
-기존에는 한 번의 HTTP 요청으로 피드를 올린 뒤 스토리를 게시했습니다. 스토리 게시에 실패해도 해당 게시물은 성공으로 처리될 수 있었습니다.
+**수시 조회**&nbsp; 정기 보고에 없는 데이터도 마케터가 직접 조회할 수 있도록 읽기 전용 DBHub MCP 서버를 Codex에 연결해 시범 운영했습니다. 자연어로 데이터를 조회할 수 있었지만, 초기 설정과 인증에는 여전히 개발자의 도움이 필요했습니다.
 
-기존 PostgreSQL을 작업 큐로 쓸 수 있는 db-scheduler를 선택했습니다. API는 작업을 등록한 뒤 바로 응답하고 워커가 각 단계를 실행하며 진행 상태와 오류를 기록합니다.
+#### Instagram 통계 수집 중 발생한 트랜잭션 타임아웃
 
-<h5>실패한 단계부터 재시도</h5>
+일일 통계 수집 배치가 실패해 시트 갱신이 멈췄습니다. 쿼리 실행 시간과 처리량을 확인한 뒤, 배치가 실패하기까지 걸린 약 5분이 DB의 유휴 트랜잭션 제한 시간과 일치한다는 점에 주목했습니다.
 
-- 스토리를 올린 뒤 피드 게시에 실패하면 피드만 10초, 30초, 90초 간격으로 다시 시도합니다.
-- 세 번의 재시도가 모두 실패해도 오류 기록은 남습니다. 운영자가 원인을 확인하고 다시 시작할 단계를 고를 수 있도록 관리 API를 구현했습니다.
+통계 수집 대상을 조회한 뒤 Instagram API의 응답을 기다리는 동안에도 트랜잭션이 열려 있었습니다. 대상 조회와 결과 저장을 별도 트랜잭션으로 나누고, **외부 API 호출은 트랜잭션 밖으로 옮겼습니다.**
 
-[관리자 화면 전후 비교 예시](@/portfolio/igotin-admin.md)
+#### 운영 로그를 활용한 API 성능 진단 {#logging}
+
+여러 요청의 로그가 뒤섞여 있어 응답이 늦어지면 원인을 찾기 어려웠습니다. 먼저 느린 API를 찾고, 해당 요청에서 시간이 걸린 구간을 확인할 수 있도록 로그를 정리했습니다.
+
+- **API별 비교**&nbsp; S3에 저장한 로드 밸런서 로그를 AWS Athena로 분석하고, 응답 시간과 오류율을 API별, 기간별로 비교하는 SQL을 팀에 공유했습니다.
+- **요청별 추적**&nbsp; MDC에 요청 ID를 넣어 같은 요청의 로그를 모아 처리 순서대로 확인할 수 있게 했습니다.
 
 </section>
 
-<section class="portfolio-sheet" id="logging" aria-label="IGOTIN 성능 개선과 운영 자동화">
+<section class="portfolio-sheet" id="instagram" aria-label="IGOTIN Instagram 게시 작업 복구">
 
-<header class="portfolio-continuation" aria-hidden="true">
-<img class="portfolio-logo" src="/images/portfolio/portfolio-igotin-logo.png" alt="IGOTIN">
-<div>
-<h3>IGOTIN - (주)본딧커뮤니티코리아</h3>
-<div class="portfolio-meta">백엔드 개발자 <span class="portfolio-date">2024. 07. - 2026. 02.</span></div>
-</div>
-</header>
+## IGOTIN - Instagram 게시 작업 복구 {#instagram-upload}
 
-#### 운영 로그를 활용한 API 성능 진단과 개선
+운영팀은 학교별 Instagram 계정 500개 이상을 관리하며 학생들의 자기소개를 올렸습니다. 게시 도중 오류가 나면 개발자에게 진행 상황 확인과 복구를 요청해야 했습니다. **운영팀이 직접 작업을 재개할 수 있도록 처리 방식 변경을 제안하고, 백엔드 설계부터 구현과 배포까지 주도했습니다.**
 
-여러 요청의 로그가 뒤섞여 있어 장애가 나면 관련 로그를 추리는 데 시간이 걸렸습니다. API별로 지연 시간을 비교하고 느린 요청의 처리 과정을 추적할 수 있도록 로그 수집 방식을 바꿨습니다.
+<h5>게시 작업을 단계별로 나눈 이유</h5>
 
-- **요청별 추적**&nbsp; MDC에 요청 ID를 넣어 같은 요청을 처리하면서 남긴 로그를 한 번에 찾도록 했습니다.
-- **API별 비교**&nbsp; 로드 밸런서의 액세스 로그를 S3에 저장하고 AWS Athena에서 API와 기간별로 처리 시간을 비교하는 SQL을 작성해 팀에 공유했습니다.
+기존에는 한 번의 HTTP 요청으로 피드와 스토리를 게시했습니다. 둘 중 하나만 성공했을 때 전체 작업을 다시 실행하면 이미 게시한 글이 중복으로 올라갈 수 있었습니다.
 
-<h5>게시글 등록 요청에서 푸시 전송 분리</h5>
+API는 작업을 등록한 뒤 바로 응답하고, 워커가 게시 한도 확인부터 스토리 게시, 피드 게시, 내부 상태 갱신까지 단계별로 결과를 기록하도록 바꿨습니다. 소규모 팀에서 별도 메시지 브로커를 운영하는 부담을 줄이기 위해 기존 PostgreSQL을 작업 큐로 활용할 수 있는 db-scheduler를 선택했습니다.
 
-Athena로 게시글 등록이 느린 채널을 찾고 해당 요청의 로그를 따라갔습니다. 확인한 요청 중 하나는 푸시 알림을 보내는 데만 약 2초가 걸렸습니다. 게시글 등록이 끝나면 푸시 전송을 기다리지 않고 응답하도록 FCM 호출을 비동기로 바꿨습니다.
-
-**같은 세 채널에서 측정한 p95는 5.24~7.21초에서 0.37~0.53초로 낮아졌습니다.**
-
-<figure class="portfolio-plot">
-<h5>게시글 등록 API의 채널별 서버 처리 시간 p95</h5>
-<div class="portfolio-channel">
-<strong>채널 A</strong>
-<span>변경 전</span><span class="portfolio-bar" style="--seconds: 5.90">5.90초</span>
-<span>변경 후</span><span class="portfolio-bar" style="--seconds: 0.49">0.49초</span>
-</div>
-<div class="portfolio-channel">
-<strong>채널 B</strong>
-<span>변경 전</span><span class="portfolio-bar" style="--seconds: 7.21">7.21초</span>
-<span>변경 후</span><span class="portfolio-bar" style="--seconds: 0.53">0.53초</span>
-</div>
-<div class="portfolio-channel">
-<strong>채널 C</strong>
-<span>변경 전</span><span class="portfolio-bar" style="--seconds: 5.24">5.24초</span>
-<span>변경 후</span><span class="portfolio-bar" style="--seconds: 0.37">0.37초</span>
-</div>
-<figcaption>2025년 9월 10~20일과 9월 30일~10월 10일의 운영 로그를 비교했습니다.<br>두 기간의 요청량과 로그 형식이 달라 전후 차이에는 다른 요인의 영향도 포함될 수 있습니다.</figcaption>
+<figure class="portfolio-flow">
+<img src="/images/portfolio/instagram-jobs.svg" width="680" height="388" alt="각 단계가 성공하면 다음 단계를 예약하거나 작업을 마칩니다. 실패하면 오류를 기록하고 재시도 조건에 따라 같은 단계를 다시 예약하거나 운영자가 재개할 수 있도록 멈춥니다.">
+<ol>
+<li>워커는 각 단계가 성공하면 결과를 저장하고 다음 단계를 예약합니다. 남은 단계가 없으면 작업을 마칩니다.</li>
+<li>실패하면 오류와 실패 지점을 기록합니다. 재시도 조건을 충족하면 같은 단계를 다시 예약하고, 그렇지 않으면 운영자가 재개할 수 있도록 멈춥니다.</li>
+</ol>
+<figcaption>단계별 실행 결과에 따른 다음 작업과 복구 방식 &nbsp; <a href="/images/portfolio/portfolio-instagram-task-flow.png">흐름도 원본</a></figcaption>
 </figure>
 
-<h5>뉴스피드의 대표 댓글 일괄 조회</h5>
+<h5>실패한 단계부터 복구</h5>
 
-뉴스피드 한 페이지를 열 때 게시글마다 대표 댓글을 따로 조회했습니다. 윈도 함수로 게시글별 댓글 순위를 매겨 한 번에 가져오도록 바꿨습니다. 게시글 20개 기준으로 댓글 저장소 호출이 최대 20회에서 1회로 줄었습니다.
+- **자동 재시도**&nbsp; 스토리를 올린 뒤 피드 게시에 실패하면 피드만 다시 예약합니다. 게시 단계별로 최대 3회까지 재시도하고 간격은 10초, 30초, 90초로 늘렸습니다.
+- **수동 재개**&nbsp; 실패 지점과 오류를 기록하고, 지정한 단계부터 재개하는 관리 API를 구현했습니다.
 
-#### 운영팀의 일일 통계 기록 자동화와 데이터 조회 지원
+배포 후 작업 도중 기록이 삭제돼 실제 게시 결과와 작업 상태가 어긋난 사례를 확인했습니다. 이후 워커가 처리 중인 작업은 삭제할 수 없도록 막았습니다.
 
-**통계 기록**&nbsp; 기존 Slack 일일 통계 배치에 같은 집계 결과를 Google Sheets에도 기록하는 단계를 추가했습니다. 두 곳에 표시할 지표를 늘리고 시트에서 일부 항목이 빠지는 오류를 고쳤습니다.
+**운영자는 이제 관리자 화면에서 실패 원인을 확인하고, 필요한 단계부터 직접 작업을 재개할 수 있습니다.**
 
-**데이터 조회**&nbsp; 마케터가 직접 데이터를 조회할 수 있도록 읽기 전용 DBHub MCP 서버를 Codex에 연결해 시범 운영했습니다. 자연어로 조회할 수 있었지만 초기 설정과 인증에는 여전히 개발자의 도움이 필요했습니다.
+[관리자 화면 전후 비교 예시](@/portfolio/igotin-admin.md)
 
 </section>
 
@@ -180,22 +153,11 @@ Athena로 게시글 등록이 느린 채널을 찾고 해당 요청의 로그를
 
 <section class="portfolio-repo">
 <h3 id="apache-magpie">Apache Magpie <small>(<a target="_blank" rel="noopener" href="https://github.com/apache/magpie">github.com/apache/magpie</a>)</small></h3>
-<div class="portfolio-meta">2026. 12. - 현재 <span class="portfolio-date">PR 15건 병합</span></div>
+<div class="portfolio-meta">2026. 12. - 현재 <span class="portfolio-date">PR 16건 병합</span></div>
 
-오픈소스 프로젝트의 이슈 분류와 코드 리뷰를 돕는 AI 에이전트 스킬 모음입니다.
+Magpie는 AI 에이전트를 활용해 오픈소스 프로젝트의 이슈 분류와 코드 리뷰를 돕습니다.
 
-<h4 class="portfolio-label">GitHub Discussions의 댓글과 답글 수집 <small><a target="_blank" rel="noopener" href="https://github.com/apache/magpie/pull/2822">#2822</a></small></h4>
-
-에이전트가 GitHub Discussions의 토론을 읽을 수 있도록 어댑터를 구현했습니다. 댓글과 답글은 페이지가 따로 나뉩니다. 두 목록을 각각 끝까지 조회해 답글을 원래 댓글에 연결했습니다.
-
-두 번째 페이지에서 오류가 나면 첫 페이지만 읽고 토론 전체를 가져왔다고 오해할 수 있습니다. GraphQL 응답에 데이터와 오류가 함께 오면 이미 읽은 내용도 출력하지 않고 명령을 종료하도록 했습니다.
-
-- [정상 응답 테스트](https://github.com/apache/magpie/blob/4033d49a7240c80d66fea54732a4f605b94bcc77/tools/mail-archive-github-discussions/tests/test_archive.py#L234-L260)&nbsp; 여러 페이지에 흩어진 답글이 원래 댓글에 연결되는지 확인했습니다.
-- [오류 응답 테스트](https://github.com/apache/magpie/blob/4033d49a7240c80d66fea54732a4f605b94bcc77/tools/mail-archive-github-discussions/tests/test_archive.py#L445-L458)&nbsp; 두 번째 응답에 오류를 섞어 종료 코드가 1이고 표준 출력이 비어 있는지 확인했습니다.
-
-<h4 class="portfolio-label">보고서 열람 범위 변경에 대한 에이전트 평가 <small><a target="_blank" rel="noopener" href="https://github.com/apache/magpie/pull/2801">#2801</a></small></h4>
-
-사용자가 보고서 저장을 승인한 뒤 비공개 저장소에 열람자가 추가되는 상황을 평가 사례로 만들었습니다. 모의 평가에서 에이전트가 새 열람자에 대한 승인이 없어 저장을 보류하는지 확인했습니다.
+프로젝트에 참여하면서 기여자들이 어떻게 소통하고 일을 나누는지에도 관심이 생겼습니다. 관련 블로그 글과 [공개된 논의](https://github.com/apache/magpie/issues/2681)를 읽으며 서로 다른 의견을 조율하고 프로젝트의 방향을 정해 가는 과정을 살펴보고 있습니다.
 
 </section>
 
@@ -212,9 +174,11 @@ Spring Boot 프로젝트를 만드는 도구입니다.
 
 <section class="portfolio-repo">
 <h3 id="rustpython">RustPython <small>(<a target="_blank" rel="noopener" href="https://github.com/RustPython/RustPython">github.com/RustPython/RustPython</a>)</small></h3>
-<div class="portfolio-meta">2026. 07. - 현재 <span class="portfolio-date">OSSCA 26 멘티</span> <span class="portfolio-date">PR 8건 병합</span></div>
+<div class="portfolio-meta">2026. 07. - 현재 <span class="portfolio-date">PR 8건 병합</span></div>
 
-Rust로 구현한 Python 인터프리터입니다. 파일의 현재 위치를 바꾸지 않고 지정한 위치에서 데이터를 읽고 쓰는 os.pread와 os.pwrite를 구현했습니다. [#8730](https://github.com/RustPython/RustPython/pull/8730)
+2026년 **오픈소스 컨트리뷰션 아카데미(OSSCA) 멘티**로 RustPython 프로젝트에 참여했습니다.
+
+[os.pread와 os.pwrite](https://github.com/RustPython/RustPython/pull/8730)를 Rust로 구현하며 Python 인터프리터가 운영체제에 파일 읽기와 쓰기를 요청하는 과정을 익혔습니다.
 
 </section>
 </section>

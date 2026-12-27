@@ -47,7 +47,7 @@ pdf = "/resume/sijun-yang-resume.pdf"
 
 - Kotlin과 Spring Boot 기반 광고 성과 리포트 API와 비동기 워커를 유지보수하며 온콜에도 참여하고 있습니다.
 - AI 에이전트가 공개 API를 활용하기 쉽도록 요청 검증을 강화하고 오류 메시지와 API 명세를 개선했습니다.
-- Spring Boot를 3.x에서 4.x로 업그레이드하고, 레거시 서버의 웹훅과 메일 발송 기능 이관을 맡았습니다.
+- Spring Boot를 3.x에서 4.x로 업그레이드하고, 레거시 서버의 메일 발송 기능을 공용 메일 시스템으로 이관했습니다.
 
 </div>
 </div>
@@ -64,11 +64,11 @@ pdf = "/resume/sijun-yang-resume.pdf"
 </div>
 <div class="resume-entry-content">
 
-- 북미 대학생 커뮤니티 IGOTIN에서 Kotlin과 Spring Boot 기반 백엔드 애플리케이션을 개발하고 AWS 환경에서 운영했습니다.
-- Instagram 업로드 자동화의 운영 문제를 제기하고 개선안 설계부터 배포까지 주도했습니다. 단일 HTTP 요청에 묶인 업로드를 `db-scheduler` 기반 단계별 백그라운드 작업으로 분리하고 상태 추적과 재시도 등 작업 제어 기능을 구현했습니다.
+- 북미 대학생 커뮤니티 IGOTIN의 백엔드를 Kotlin과 Spring Boot로 개발하고 AWS에서 운영했습니다.
+- Instagram 게시 자동화 개선을 제안하고 백엔드 설계부터 배포까지 주도했습니다. 게시 과정을 `db-scheduler` 기반의 단계별 작업으로 분리해 운영자가 실패한 단계부터 다시 실행할 수 있도록 했습니다.
 - MDC와 AWS Athena를 활용해 요청별 로그를 추적하고 API별 응답 시간을 분석할 수 있는 환경을 구축했습니다.<br>
   다수의 API 병목을 개선하고, 게시글 등록 API의 p95 응답 시간을 90% 이상 단축했습니다.
-- Slack API와 Google Sheets로 운영 지표 집계를 자동화하고, 사내 DB 조회용 MCP 서버를 구성했습니다.
+- Slack API와 Google Sheets로 운영 지표 집계를 자동화하고, 사내 DB 조회용 MCP 서버를 시범 운영했습니다.
 
 </div>
 </div>

@@ -1,37 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 169" width="675" height="169">
-  <title>Instagram 게시 작업을 등록하고 실행하는 과정</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="388" viewBox="0 0 680 388" role="img" aria-labelledby="title desc">
+  <title id="title">Instagram 게시 작업의 등록과 단계별 복구</title>
+  <desc id="desc">관리 API가 PostgreSQL에 작업을 등록한 뒤 응답하면 워커가 예약한 단계를 실행합니다. 성공하면 다음 단계를 예약하거나 작업을 마칩니다. 실패하면 오류를 기록하고 자동 재시도가 가능한지 확인합니다. 자동 재시도가 끝나면 운영자가 재개할 단계를 선택합니다.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 6 6" refX="6" refY="3" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0 0 6 3 0 6Z" fill="#657e99"/>
+    <marker id="arrow" viewBox="0 0 7 7" refX="6.8" refY="3.5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 0L7 3.5 0 7z" fill="#617891"/>
     </marker>
+    <style>
+      text { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 15px; fill: #22394f; font-weight: 700; text-anchor: middle }
+      .note text { font-size: 13px; fill: #465f77; font-weight: 400 }
+      .tag text { font-size: 13px; fill: #405a76 }
+      .line { fill: none; stroke: #617891; stroke-width: 1.35; marker-end: url(#arrow) }
+      .step { fill: #edf4fc; stroke: #849fb9 }
+      .test { fill: #f8fafd; stroke: #829eb9 }
+      .fail { fill: #fff5ea; stroke: #bf8b5b }
+    </style>
   </defs>
-  <g fill="#eef4fb" stroke="#849fb9">
-    <rect x="1" y="2" width="123" height="54" rx="4"/>
-    <rect x="173" y="2" width="111" height="54" rx="4"/>
-    <rect x="333" y="2" width="145" height="54" rx="4"/>
-    <rect x="527" y="2" width="147" height="54" rx="4"/>
+
+  <!-- 작업을 등록한 HTTP 요청은 백그라운드 실행과 분리한다. -->
+  <g class="step">
+    <rect x="1" y="2" width="116" height="53" rx="5"/>
+    <rect x="157" y="2" width="122" height="53" rx="5"/>
+    <rect x="320" y="2" width="162" height="53" rx="5"/>
+    <rect x="523" y="2" width="156" height="53" rx="5"/>
   </g>
-  <g fill="#f5f8fb" stroke="#9cafc1">
-    <rect x="1" y="124" width="134" height="42" rx="3"/>
-    <rect x="177" y="124" width="139" height="42" rx="3"/>
-    <rect x="359" y="124" width="139" height="42" rx="3"/>
-    <rect x="541" y="124" width="133" height="42" rx="3"/>
+  <text x="59" y="24">관리자</text>
+  <text x="218" y="24">관리 API</text>
+  <text x="401" y="24">PostgreSQL</text>
+  <text x="601" y="24">워커</text>
+  <g class="note">
+    <text x="59" y="43">게시 요청</text>
+    <text x="218" y="43">작업 등록</text>
+    <text x="401" y="43">실행 예약과 상태 저장</text>
+    <text x="601" y="43">예약된 단계 실행</text>
+    <text x="138" y="94">등록 후 바로 응답</text>
   </g>
-  <g stroke="#657e99" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
-    <path d="M124 29H172"/><path d="M284 29H332"/><path d="M478 29H526"/><path d="M527 42H479"/>
-    <path d="M228 56V79H62V57" stroke-dasharray="4 3"/>
-    <path d="M601 56V109H68V123"/>
-    <path d="M135 145H176"/><path d="M316 145H358"/><path d="M498 145H540"/>
+  <g class="line">
+    <path d="M117 28H156"/>
+    <path d="M279 28H319"/>
+    <path d="M482 22H522"/>
+    <path d="M523 35H483"/>
+    <path d="M218 55V76H59V56" stroke-dasharray="4 3"/>
+    <path d="M601 55V75H340V87"/>
   </g>
-  <g text-anchor="middle" font-family="Apple SD Gothic Neo, Noto Sans KR, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#283545">
-    <text x="62.5" y="24">관리자</text><text x="228.5" y="24">관리 API</text>
-    <text x="405.5" y="24">PostgreSQL</text><text x="600.5" y="24">워커</text>
-    <g font-size="13" font-weight="400" fill="#455970">
-      <text x="62.5" y="43">게시 요청</text><text x="228.5" y="43">작업 등록</text>
-      <text x="405.5" y="43">작업 상태와 오류</text><text x="600.5" y="43">db-scheduler</text>
-      <text x="145" y="97">등록 후 바로 응답</text><text x="534" y="98">단계별 실행</text>
-    </g>
-    <text x="68" y="150">한도 확인</text><text x="246.5" y="150">스토리 게시</text>
-    <text x="428.5" y="150">피드 게시</text><text x="607.5" y="150">상태 갱신</text>
+
+  <!-- 각 단계의 결과로 다음 작업을 정한다. -->
+  <path class="test" d="M340 88L419 120 340 152 261 120Z"/>
+  <text x="340" y="125">실행 결과</text>
+  <g class="line">
+    <path d="M261 120H164V157"/>
+    <path d="M419 120H516V157"/>
+  </g>
+  <g class="tag">
+    <text x="213" y="112" style="fill:#914a33">실패</text>
+    <text x="467" y="112" style="fill:#2c6a59">성공</text>
+  </g>
+  <rect class="fail" x="49" y="158" width="230" height="39" rx="5"/>
+  <rect class="step" x="401" y="158" width="230" height="39" rx="5"/>
+  <text x="164" y="183">오류와 실패 단계 기록</text>
+  <text x="516" y="183">결과와 진행 상태 저장</text>
+  <g class="line">
+    <path d="M164 197V214"/>
+    <path d="M516 197V214"/>
+  </g>
+  <path class="fail" d="M164 215L288 257 164 299 40 257Z"/>
+  <path class="test" d="M516 215L640 257 516 299 392 257Z"/>
+  <text x="164" y="254">재시도 대상이고</text>
+  <text x="164" y="273">횟수가 남았나?</text>
+  <text x="516" y="262">남은 단계?</text>
+  <g class="line">
+    <path d="M40 257H18V310H78V331"/>
+    <path d="M288 257H312V310H250V331"/>
+    <path d="M392 257H368V310H430V331"/>
+    <path d="M640 257H662V310H602V331"/>
+  </g>
+  <g class="tag">
+    <text x="48" y="302">아니요</text>
+    <text x="281" y="302">예</text>
+    <text x="399" y="302">없음</text>
+    <text x="632" y="302">있음</text>
+  </g>
+  <rect x="1" y="332" width="154" height="54" rx="5" fill="#fff0ed" stroke="#bd7b70"/>
+  <rect class="fail" x="173" y="332" width="154" height="54" rx="5"/>
+  <rect x="353" y="332" width="154" height="54" rx="5" fill="#eaf6f0" stroke="#709d87"/>
+  <rect class="step" x="525" y="332" width="154" height="54" rx="5"/>
+  <text x="78" y="354">수동 재개</text>
+  <text x="250" y="354">자동 재시도</text>
+  <text x="430" y="354">게시 작업 완료</text>
+  <text x="602" y="354">다음 단계 예약</text>
+  <g class="note">
+    <text x="78" y="373">운영자가 단계 선택</text>
+    <text x="250" y="373">실패한 단계 재예약</text>
+    <text x="430" y="373">모든 단계 성공</text>
+    <text x="602" y="373">현재 단계 종료</text>
   </g>
 </svg>
