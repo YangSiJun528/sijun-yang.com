@@ -6,7 +6,6 @@ template = "document.html"
 
 [extra]
 layout = "portfolio"
-pdf = "/portfolio/sijun-yang-portfolio.pdf"
 +++
 
 <h1 class="main-title">안녕하세요, 소프트웨어 엔지니어 양시준입니다.</h1>
@@ -35,30 +34,34 @@ Java와 Kotlin, Spring Boot를 중심으로 백엔드를 개발해 왔습니다.
 <section class="portfolio-company" aria-labelledby="airbridge">
 <header class="portfolio-project-header" id="ab180-current-role">
 <img class="portfolio-logo portfolio-logo--ab180" src="/images/portfolio/portfolio-ab180-logo.png" alt="">
-<div>
-<h3 id="airbridge">Airbridge - <span>(주)에이비일팔공</span></h3>
-<div class="portfolio-meta">Backend Engineer Intern (Foundation Squad) <span class="portfolio-date">2026. 10. - 현재</span><br>
-Kotlin, Spring Boot, MySQL, AWS</div>
-</div>
+<h3 id="airbridge">Airbridge <span>(주)에이비일팔공</span></h3>
 </header>
+<dl class="portfolio-facts">
+<dt>소개</dt>
+<dd>웹과 앱에서 광고 성과를 측정하는 서비스</dd>
+<dt>재직 기간</dt>
+<dd><time datetime="2026-10">2026. 10.</time> - 현재</dd>
+<dt>역할</dt>
+<dd>Backend Engineer Intern (Foundation&nbsp;Squad)</dd>
+<dt>사용 기술</dt>
+<dd>Kotlin, Spring&nbsp;Boot, MySQL, AWS</dd>
+</dl>
 
-Airbridge는 웹과 앱에서 광고 성과를 측정하는 서비스입니다.
+#### 주요 업무 {#airbridge-duties}
 
-<h4 class="portfolio-label">주요 업무</h4>
-
-- 광고 성과 리포트 API와 비동기 워커 유지보수
+- 광고 성과 리포트 API와 비동기 워커 유지보수, 백엔드 온콜 참여
+- 리포트 조회 및 저장 API의 요청 검증 강화와 오류 응답 개선
+- AI 에이전트의 리포트 조회와 저장을 위한 도구 명세와 프롬프트 작성
+- 리포트 백엔드의 Spring Boot 업그레이드와 인증 라이브러리 교체
 - 레거시 서버의 메일 발송 기능을 공용 메일 시스템으로 이관
-- 서버 오류 원인 분석과 백엔드 온콜 참여
-
-<h4 class="portfolio-label">주요 프로젝트</h4>
 
 <section class="portfolio-work" aria-labelledby="report-api">
 
-##### 리포트 API와 프롬프트 개선 {#report-api}
+#### 리포트 API 요청 검증과 AI 에이전트 연동 지원 {#report-api}
 
-Airbridge의 AI 에이전트 [Pilot](https://www.airbridge.io/ko/product/airbridge-ai)이 리포트를 조회하고 저장할 수 있도록 공개 API와 내부 API를 도구로 정의하고 있습니다.
+일부 리포트 API는 잘못된 조회 조건에도 빈 결과를 반환했습니다. 조회 전에 입력값을 검증하고 **어떤 필드가 왜 잘못됐는지** 오류 응답에 담았습니다.
 
-출시 전 QA에서 Pilot이 같은 요청에도 조회 기간을 다르게 해석하는 문제를 발견했습니다. 입력값 검증만으로는 사용자의 의도를 알 수 없어, 기간이 모호하면 먼저 되묻도록 프롬프트를 수정했습니다.
+Airbridge의 AI 에이전트 [Pilot](https://www.airbridge.io/ko/product/airbridge-ai)이 리포트를 조회하고 저장할 수 있도록 공개 API와 내부 API를 도구로 정의하고 있습니다. 출시 전 QA에서 Pilot이 같은 요청에도 조회 기간을 다르게 해석해, 기간이 모호하면 사용자에게 먼저 되묻도록 프롬프트를 수정했습니다.
 
 지표 목록이 처리 한도를 넘으면 Pilot이 같은 요청을 반복했습니다. 저는 필요한 필드만 반환하는 옵션을 추가했고, 에이전트 팀은 재호출 방식을 바꿨습니다. 같은 요청에 이 옵션을 적용하자 응답 크기가 **기존의 약 4분의 1**로 줄었습니다.
 
@@ -66,14 +69,13 @@ Airbridge의 AI 에이전트 [Pilot](https://www.airbridge.io/ko/product/airbrid
 
 <section class="portfolio-work" aria-labelledby="spring-boot-upgrade">
 
-##### Spring Boot 3.x에서 4.x로 전환 {#spring-boot-upgrade}
+#### 리포트 서버와 워커의 Spring Boot 3.x → 4.x 전환 {#spring-boot-upgrade}
 
-Spring Boot의 메이저 버전을 올리면서 Jackson도 2에서 3으로 업그레이드했습니다. 같은 데이터를 직렬화해도 JSON 구조가 달라질 수 있어 기존 연동에 미치는 영향을 확인했습니다.
+리포트 API 서버와 비동기 워커의 Spring Boot 메이저 버전을 올리면서 Jackson도 2에서 3으로 전환했습니다.
 
-- **회귀 테스트**　리포트 유형별로 테스트를 추가했습니다. 같은 입력을 두 버전으로 처리해 API 응답과 생성된 JSON 파일의 구조와 값을 비교했습니다.
-- **호환 설정 최소화**　먼저 Jackson 3의 기본값으로 테스트했습니다. 출력 형식의 차이가 기존 연동에 영향을 주는 경우에만 호환 설정을 추가했습니다.
+JSON 형식이 달라지면 기존 연동이 깨질 수 있어 리포트 유형별로 두 버전의 API 응답과 JSON 파일을 비교하는 회귀 테스트를 작성했습니다. Jackson 3의 기본값으로 먼저 테스트하고 **기존 연동에 영향을 주는 경우에만** 호환 설정을 추가했습니다.
 
-마이그레이션 테스트에서는 운영 환경과 검증 환경에 같은 요청을 보내 JSON과 CSV 응답, 비동기 작업 결과를 대조했습니다. 배포 후에는 서버 오류 추이를 모니터링했습니다.
+마이그레이션 테스트에서는 운영 환경과 검증 환경에 같은 요청을 보내 응답과 비동기 작업 결과를 대조했습니다. API 서버와 워커를 차례로 배포한 뒤 서버 오류를 모니터링했습니다.
 
 </section>
 
@@ -82,31 +84,34 @@ Spring Boot의 메이저 버전을 올리면서 Jackson도 2에서 3으로 업�
 <section class="portfolio-company" id="igotin-career" aria-labelledby="igotin">
 <header class="portfolio-project-header">
 <img class="portfolio-logo" src="/images/portfolio/portfolio-igotin-logo.png" alt="">
-<div>
-<h3 id="igotin">IGOTIN - <span>(주)본딧커뮤니티코리아</span></h3>
-<div class="portfolio-meta">백엔드 개발자 <span class="portfolio-date">2024. 07. - 2026. 02.</span><br>
-Kotlin, Spring Boot, JPA, PostgreSQL, Redis Pub/Sub, AWS</div>
-</div>
+<h3 id="igotin">IGOTIN <span>(주)본딧커뮤니티코리아</span></h3>
 </header>
+<dl class="portfolio-facts">
+<dt>소개</dt>
+<dd>북미 대학생을 위한 대학별 커뮤니티</dd>
+<dt>재직 기간</dt>
+<dd><time datetime="2024-07">2024. 07.</time> - <time datetime="2026-02">2026. 02.</time></dd>
+<dt>역할</dt>
+<dd>백엔드 개발자</dd>
+<dt>사용 기술</dt>
+<dd>Kotlin, Spring&nbsp;Boot, JPA, PostgreSQL, Redis&nbsp;Pub/Sub, AWS</dd>
+</dl>
 
-IGOTIN은 북미 대학생을 위한 대학별 커뮤니티입니다.
+#### 주요 업무 {#igotin-duties}
 
-<h4 class="portfolio-label">주요 업무</h4>
-
-- 커뮤니티 가입 승인, 채팅, 알림 API 개발 및 운영
-- 미처리 신고, 채팅, 게시 요청을 대학별로 조회하는 관리자 API 개발
-- Slack과 Google Sheets를 활용한 일일 통계 보고 자동화
-- 마케터의 통계 조회를 위해 읽기 전용 DBHub MCP 서버를 Codex에 연결해 시범 운영
-
-<h4 class="portfolio-label">주요 프로젝트</h4>
+- 커뮤니티 가입 승인, 게시글, 채팅, 알림 API 개발 및 운영
+- WebSocket과 Redis Pub/Sub 기반 실시간 채팅 서버 개발
+- 대학별 신고 및 게시 요청 조회용 관리자 API 개발과 Instagram 게시 자동화
+- 요청별 로그 추적 환경 구축과 API 성능 개선
+- Slack과 Google Sheets로 일일 통계 보고 자동화, 사내 통계 조회용 MCP 서버 시범 운영
 
 <section class="portfolio-work" aria-labelledby="instagram-upload">
 
-##### Instagram 게시 자동화와 실패 복구 {#instagram-upload}
+#### Instagram 게시 자동화와 실패 복구 {#instagram-upload}
 
 운영팀은 학교별 Instagram 계정 수백 개를 관리하며 학생들의 자기소개를 올렸습니다. 스토리만 올라가고 피드 게시가 실패하면 개발자에게 복구를 요청해야 했습니다. 운영자가 **실패한 단계부터 직접 재개**할 수 있도록 게시 과정을 나누자고 제안하고 백엔드 설계부터 구현과 배포까지 주도했습니다.
 
-###### 게시 요청과 작업 실행 분리
+##### 게시 요청과 작업 실행 분리
 
 기존에는 같은 HTTP 요청에서 스토리와 피드를 연달아 게시했습니다. 피드 게시에 실패해 처음부터 다시 시도하면 스토리가 중복 게시될 수 있었습니다.
 
@@ -124,7 +129,7 @@ API는 작업을 등록한 뒤 바로 응답하도록 바꿨습니다. 워커는
 <figcaption>Instagram 게시 단계별 실행과 복구 과정</figcaption>
 </figure>
 
-###### 자동 재시도와 운영자의 수동 재개
+##### 자동 재시도와 운영자의 수동 재개
 
 스토리는 올라갔지만 피드 게시에 실패하면 피드만 다시 예약합니다. 자동 재시도에는 지수적 백오프를 적용했습니다. 재시도 한도에 도달하면 운영자가 오류를 확인하고 재개할 단계를 선택할 수 있도록 관리 API를 구현했습니다.
 
@@ -134,14 +139,13 @@ API는 작업을 등록한 뒤 바로 응답하도록 바꿨습니다. 워커는
 
 <section class="portfolio-work" aria-labelledby="logging">
 
-##### API 성능 진단 환경 구축 {#logging}
+#### 요청별 로그 추적과 AWS Athena 도입 {#logging}
 
-어떤 API가 느린지 파악해도 요청을 처리하는 어느 단계에서 시간이 걸렸는지 알기 어려웠습니다. 팀에서 API별 응답 시간을 비교하고 개별 요청까지 추적할 수 있도록 로그를 정리했습니다.
+여러 요청의 로그가 뒤섞여 있어 MDC에 요청 ID를 추가했습니다. CloudWatch에서 요청 ID로 검색하면 한 요청의 처리 과정을 따라갈 수 있게 됐습니다.
 
-- **API별 비교**　AWS Athena로 로드 밸런서 로그를 분석했습니다. API별 응답 시간과 오류율을 기간별로 비교하는 SQL을 작성해 팀에 공유했습니다.
-- **요청별 추적**　여러 요청의 로그가 뒤섞여 있어 MDC에 요청 ID를 넣었습니다. 같은 ID로 로그를 모으면 한 요청의 처리 과정을 순서대로 볼 수 있습니다.
+개별 로그만으로는 어느 API에서 지연이 반복되는지 알기 어려웠습니다. **운영 트래픽을 기준으로 개선 우선순위를 정하려고 AWS Athena를 도입했습니다.** 로드 밸런서의 접근 로그를 S3에 저장하고, API별 요청 수와 응답 시간 분포를 비교하는 쿼리를 작성해 팀에 공유했습니다.
 
-이 방식으로 게시글 등록 요청을 추적해 **푸시 발송이 끝날 때까지 응답이 지연되는 구간**을 찾았습니다.
+일부 채널에서는 게시글 등록 API의 오류율이 1% 미만인데도 p95 응답 시간이 5초를 넘었습니다. 요청 로그에서 병목을 찾아 개선한 뒤 다시 측정해 보니, 비교한 세 채널 모두 p95가 0.6초 미만으로 줄었습니다.
 
 </section>
 
@@ -149,55 +153,63 @@ API는 작업을 등록한 뒤 바로 응답하도록 바꿨습니다. 워커는
 
 ## 오픈소스 기여 {#open-source}
 
-[전체 오픈소스 기여 내역](https://github.com/YangSiJun528/my-oss-contributions) (저장소 18개, PR 70건 제출, 이슈 19건)
+전체 오픈소스 기여 내역은 [GitHub](https://github.com/YangSiJun528/my-oss-contributions)에서 확인할 수 있습니다.
 
 <section class="portfolio-repo">
-<h3 id="apache-magpie"><a href="https://github.com/apache/magpie">Apache Magpie</a> <small>PR 16건 병합</small></h3>
+<h3 id="apache-magpie"><a href="https://github.com/apache/magpie">apache/magpie</a></h3>
 
-오픈소스 프로젝트의 이슈 분류와 코드 리뷰를 돕는 AI 에이전트 도구입니다.
+Apache Magpie는 오픈소스 프로젝트의 이슈 분류와 코드 리뷰를 돕는 AI 에이전트용 스킬 모음입니다.
 
-[GitLab 연동 논의](https://github.com/apache/magpie/issues/2681)에서 구현 계획이 겹친 기여자와 역할을 나눴습니다. 저는 API와 CLI의 선택 기준, 권한과 테스트 방법을 [기여 가이드](https://github.com/apache/magpie/pull/2705)에 정리했습니다.
+메일링 리스트와 GitHub에서 [프로젝트 운영 원칙](https://lists.apache.org/thread/r4tlrttc163tmvlj4k0bcvpfmtsrokr0)과 [AI 도구 지원 방향](https://github.com/apache/magpie/issues/3352)을 꾸준히 논의하고 있습니다.<br>
+PR과 이슈를 합쳐 **20건 이상** 작성했습니다.
 
 </section>
 
 <section class="portfolio-repo">
-<h3 id="spring-initializr"><a href="https://github.com/spring-io/initializr">Spring Initializr</a> <small>2025년 main 반영 PR 수 1위 (6건, 봇 제외)</small></h3>
+<h3 id="spring-initializr"><a href="https://github.com/spring-io/initializr">spring-io/initializr</a></h3>
 
-Spring Boot 프로젝트를 만드는 도구입니다. Kotlin JPA 엔티티에 필요한 all-open 설정이 빠지는 문제를 찾아 [Gradle과 Maven 빌드 파일에 설정을 추가](https://github.com/spring-io/initializr/pull/1576)했습니다.
+Spring Initializr는 선택한 언어와 빌드 도구, 의존성에 맞춰 Spring Boot 프로젝트를 생성하는 도구입니다.
 
-[YAML 설정 파일 선택 기능](https://github.com/spring-io/initializr/pull/1682)을 추가할 때는 리뷰를 반영해 기존 메타데이터 형식을 유지하고 새 버전에만 옵션을 추가했습니다. [문서와 통합 테스트](https://github.com/spring-io/initializr/pull/1697)도 갱신했습니다.
+누적 커밋 수는 [22건](https://github.com/spring-io/initializr/graphs/contributors)으로, Spring 팀 외 기여자 중 **1위**입니다.
+
+- 프로젝트를 만들 때 설정 파일 형식으로 [YAML](https://github.com/spring-io/initializr/pull/1682)을 선택할 수 있게 했습니다.
+- Kotlin JPA 엔티티의 지연 로딩을 위해 Gradle과 Maven 빌드 파일에 [all-open 설정](https://github.com/spring-io/initializr/pull/1576)을 추가했습니다.
 
 </section>
 
 <section class="portfolio-repo">
-<h3 id="rustpython"><a href="https://github.com/RustPython/RustPython">RustPython</a> <small>OSSCA 2026 멘티 / PR 8건 병합</small></h3>
+<h3 id="rustpython"><a href="https://github.com/RustPython/RustPython">RustPython/RustPython</a></h3>
 
-[os.pread와 os.pwrite](https://github.com/RustPython/RustPython/pull/8730)를 Rust로 구현하며 Python 인터프리터가 운영체제에 파일 읽기와 쓰기를 요청하는 과정을 익혔습니다.
+RustPython은 Rust로 구현한 Python 인터프리터입니다.
+
+2026년 오픈소스 컨트리뷰션 아카데미(OSSCA) **멘티 과정을 수료했습니다.**<br>
+프로그래밍 언어와 인터프리터에 관심이 있어 RustPython 프로젝트를 선택했습니다.
 
 </section>
 
 ## 개인 및 팀 프로젝트 {#projects}
 
 <header class="portfolio-project-header" id="jungle-bell">
-<img class="portfolio-logo" src="/images/portfolio/portfolio-jungle-bell-logo.png" alt="">
+<img class="portfolio-logo portfolio-logo--project" src="/images/portfolio/portfolio-jungle-bell-logo.png" alt="">
 <div>
-<h3>Jungle Bell <small><a href="https://github.com/YangSiJun528/jungle-bell">GitHub</a></small></h3>
-<div class="portfolio-meta">개인 프로젝트 <span class="portfolio-date">2026. 03. - 2026. 10.</span></div>
+<h3>Jungle Bell</h3>
+<div class="portfolio-meta">개인 프로젝트 <span class="portfolio-date">2026. 03. - 2026. 10.</span><br>
+<a href="https://github.com/YangSiJun528/jungle-bell" aria-label="GitHub (Jungle Bell)">GitHub</a> <span aria-hidden="true">|</span> <a href="/archives/jungle-bell/install.html">설치 가이드</a></div>
 </div>
 </header>
 
 <section class="portfolio-app">
 <div>
 
-크래프톤 정글에서 학습을 시작하고 마칠 때 출석 확인을 자주 잊어 데스크톱 알림 앱을 만들었습니다. 작업 중인 화면에서 출석 상태를 확인하고 알림을 받을 수 있습니다.
+크래프톤 정글의 출석 상태를 표시하고 학습 시작과 종료에 맞춰 알림을 보내는 데스크톱 앱입니다.
 
 **사용자 40명 이상, 운영 기간 평균 DAU 약 25명**
 
 #### 시작 알림과 종료 알림 분리 {#notifications}
 
-학습 시작과 종료 알림을 따로 설정하고 싶다는 [사용자 요청](https://github.com/YangSiJun528/jungle-bell/issues/13)을 받았습니다. 각 알림의 사용 여부와 반복 간격을 따로 정할 수 있도록 [설정을 분리했습니다](https://github.com/YangSiJun528/jungle-bell/releases/tag/v0.2.0).
+시작과 종료 알림의 반복 간격을 따로 설정하고 싶다는 [사용자 요청](https://github.com/YangSiJun528/jungle-bell/issues/13)을 받았습니다. 알림별로 사용 여부와 반복 간격을 정할 수 있도록 [설정을 분리했습니다](https://github.com/YangSiJun528/jungle-bell/releases/tag/v0.2.0).
 
-시작 알림만 껐을 때 종료 알림이 그대로 발송 대상에 남는지 [스케줄러 테스트](https://github.com/YangSiJun528/jungle-bell/blob/88998b146b6fb7476482bb4f33308886c8d4b718/src-tauri/src/scheduler.rs#L488-L525)로 확인했습니다.
+시작 알림을 꺼도 종료 알림이 발송 대상에 남는지 [스케줄러 테스트](https://github.com/YangSiJun528/jungle-bell/blob/88998b146b6fb7476482bb4f33308886c8d4b718/src-tauri/src/scheduler.rs#L488-L525)로 확인했습니다.
 
 </div>
 <figure>
@@ -208,26 +220,34 @@ Spring Boot 프로젝트를 만드는 도구입니다. Kotlin JPA 엔티티에 �
 
 #### AI를 활용한 개발과 의존성 검사 {#jungle-bell-ci}
 
-Codex에서 구현과 리뷰를 맡는 에이전트를 나눴습니다. 출석 판단 로직이 서버 응답 형식에 의존하지 않도록 규칙을 정했습니다. 출석 판단 코드에서 API 모듈의 타입만 가져와도 [의존성 검사](https://github.com/YangSiJun528/jungle-bell/blob/a0845b5baa7e2264edcf91f2e032bd08197ab51d/frontend/.dependency-cruiser.cjs)가 실패하도록 설정했습니다. 이 검사와 린트, 타입 검사, 테스트를 [GitHub Actions](https://github.com/YangSiJun528/jungle-bell/blob/a0845b5baa7e2264edcf91f2e032bd08197ab51d/.github/workflows/ci.yml)에서 자동으로 실행했습니다.
+Codex에서 구현과 리뷰를 서로 다른 에이전트에 맡겼습니다. 서버 응답 형식이 바뀌어도 출석 판단 로직을 그대로 쓸 수 있도록 API 모듈과 분리했습니다.
+
+출석 판단 코드에서 API 모듈의 타입만 가져와도 [의존성 검사](https://github.com/YangSiJun528/jungle-bell/blob/a0845b5baa7e2264edcf91f2e032bd08197ab51d/frontend/.dependency-cruiser.cjs)가 실패합니다. 이 검사와 린트, 타입 검사, 테스트를 [GitHub Actions](https://github.com/YangSiJun528/jungle-bell/blob/a0845b5baa7e2264edcf91f2e032bd08197ab51d/.github/workflows/ci.yml)에서 자동으로 실행했습니다.
 
 <header class="portfolio-project-header" id="bracket-pair-guides">
-<img class="portfolio-logo" src="/images/portfolio/portfolio-bracket-pair-guides-logo.svg" alt="">
+<img class="portfolio-logo portfolio-logo--project" src="/images/portfolio/portfolio-bracket-pair-guides-logo.svg" alt="">
 <div>
-<h3>Bracket Pair Guides <small><a href="https://plugins.jetbrains.com/plugin/33518-bracket-pair-guides">JetBrains Marketplace</a></small></h3>
-<div class="portfolio-meta">개인 프로젝트 <span class="portfolio-date">2026. 08. - 현재</span></div>
+<h3>Bracket Pair Guides</h3>
+<div class="portfolio-meta">개인 프로젝트 <span class="portfolio-date">2026. 08. - 현재</span><br>
+<a href="https://github.com/YangSiJun528/bracket-pair-guides" aria-label="GitHub (Bracket Pair Guides)">GitHub</a> <span aria-hidden="true">|</span> <a href="https://plugins.jetbrains.com/plugin/33518-bracket-pair-guides">JetBrains Marketplace</a></div>
 </div>
 </header>
 
-JetBrains IDE에서 커서가 놓인 코드 블록의 범위를 선으로 표시하는 플러그인입니다. **누적 다운로드 1,000회 이상**을 기록했습니다.
+JetBrains IDE에서 커서가 놓인 코드 블록의 범위를 선으로 표시하는 플러그인입니다.
 
-코드를 수정할 때마다 변경 전후를 비교할 수 있도록 PR에 UI 테스트 화면과 성능 검사 결과를 자동으로 남겼습니다. [테스트 PR](https://github.com/YangSiJun528/bracket-pair-guides/pull/74)에 의도적으로 CPU 부하를 넣어 성능 검사를 통과하지 못하면 병합이 차단되는지 확인했습니다.
+**누적 다운로드 1,000회 이상**
+
+변경 전후를 비교할 수 있도록 PR마다 UI 테스트 화면과 성능 측정 결과를 자동으로 남겼습니다. [테스트 PR](https://github.com/YangSiJun528/bracket-pair-guides/pull/74)에 의도적으로 CPU 부하를 추가해 성능이 떨어지면 병합이 차단되는지 확인했습니다.
 
 <header class="portfolio-project-header" id="hello-gsm">
-<img class="portfolio-logo" src="/images/portfolio/portfolio-hello-gsm-logo.png" alt="">
+<img class="portfolio-logo portfolio-logo--project" src="/images/portfolio/portfolio-hello-gsm-logo.svg" alt="">
 <div>
-<h3>Hello, GSM <small><a href="https://github.com/themoment-team/hellogsm-server">GitHub</a> <span aria-hidden="true">|</span> <a href="https://www.hellogsm.kr/">Website</a></small></h3>
-<div class="portfolio-meta">팀 프로젝트 <span class="portfolio-date">2022. 04. - 2023. 11.</span></div>
+<h3>Hello, GSM</h3>
+<div class="portfolio-meta">팀 프로젝트 <span class="portfolio-date">2022. 04. - 2023. 11.</span><br>
+<a href="https://github.com/themoment-team/hellogsm-server" aria-label="GitHub (Hello, GSM)">GitHub</a> <span aria-hidden="true">|</span> <a href="https://www.hellogsm.kr/">웹사이트</a></div>
 </div>
 </header>
 
-광주소프트웨어마이스터고 신입생 입학 지원 서비스의 초기 개발부터 참여해 2023년에는 백엔드 팀을 이끌었습니다. 본인 인증과 전형별 평가 배치를 구현하고 운영 절차를 문서로 인계했습니다. 서비스는 현재도 운영 중입니다.
+광주소프트웨어마이스터고의 신입생 입학 지원 서비스로 현재도 운영 중입니다.
+
+초기 개발부터 참여해 2023년에는 백엔드 팀을 이끌었습니다. 지원자 본인 인증과 접수번호 부여, 전형별 평가, 학과 배정 기능을 구현했습니다. 운영 절차는 문서로 정리해 인계했습니다.
