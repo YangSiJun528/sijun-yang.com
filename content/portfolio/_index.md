@@ -34,18 +34,15 @@ Java와 Kotlin, Spring Boot를 중심으로 백엔드를 개발해 왔습니다.
 <section class="portfolio-company" aria-labelledby="airbridge">
 <header class="portfolio-project-header" id="ab180-current-role">
 <img class="portfolio-logo portfolio-logo--ab180" src="/images/portfolio/portfolio-ab180-logo.png" alt="">
+<div class="portfolio-employment">
 <h3 id="airbridge">Airbridge <span>(주)에이비일팔공</span></h3>
+<div>Backend Engineer Intern (Foundation&nbsp;Squad)</div>
+<div>Kotlin, Spring&nbsp;Boot, MySQL, AWS</div>
+<div><time datetime="2026-10">2026. 10.</time> - 현재</div>
+</div>
 </header>
-<dl class="portfolio-facts">
-<dt>소개</dt>
-<dd>웹과 앱에서 광고 성과를 측정하는 서비스</dd>
-<dt>재직 기간</dt>
-<dd><time datetime="2026-10">2026. 10.</time> - 현재</dd>
-<dt>역할</dt>
-<dd>Backend Engineer Intern (Foundation&nbsp;Squad)</dd>
-<dt>사용 기술</dt>
-<dd>Kotlin, Spring&nbsp;Boot, MySQL, AWS</dd>
-</dl>
+
+Airbridge는 웹과 앱에서 광고 성과를 측정하는 서비스입니다.
 
 #### 주요 업무 {#airbridge-duties}
 
@@ -84,18 +81,15 @@ JSON 형식이 달라지면 기존 연동이 깨질 수 있어 리포트 유형�
 <section class="portfolio-company" id="igotin-career" aria-labelledby="igotin">
 <header class="portfolio-project-header">
 <img class="portfolio-logo" src="/images/portfolio/portfolio-igotin-logo.png" alt="">
+<div class="portfolio-employment">
 <h3 id="igotin">IGOTIN <span>(주)본딧커뮤니티코리아</span></h3>
+<div>백엔드 개발자</div>
+<div>Kotlin, Spring&nbsp;Boot, JPA, PostgreSQL, Redis&nbsp;Pub/Sub, AWS</div>
+<div><time datetime="2024-07">2024. 07.</time> - <time datetime="2026-02">2026. 02.</time></div>
+</div>
 </header>
-<dl class="portfolio-facts">
-<dt>소개</dt>
-<dd>북미 대학생을 위한 대학별 커뮤니티</dd>
-<dt>재직 기간</dt>
-<dd><time datetime="2024-07">2024. 07.</time> - <time datetime="2026-02">2026. 02.</time></dd>
-<dt>역할</dt>
-<dd>백엔드 개발자</dd>
-<dt>사용 기술</dt>
-<dd>Kotlin, Spring&nbsp;Boot, JPA, PostgreSQL, Redis&nbsp;Pub/Sub, AWS</dd>
-</dl>
+
+IGOTIN은 북미 대학생을 위한 대학별 커뮤니티입니다.
 
 #### 주요 업무 {#igotin-duties}
 
@@ -117,7 +111,7 @@ JSON 형식이 달라지면 기존 연동이 깨질 수 있어 리포트 유형�
 
 API는 작업을 등록한 뒤 바로 응답하도록 바꿨습니다. 워커는 게시 한도 확인, 스토리 게시, 피드 게시, 내부 상태 갱신을 차례로 처리하고 단계별 결과를 DB에 기록합니다.
 
-작업 예약에는 db-scheduler를 선택했습니다. 기존 PostgreSQL을 작업 큐로 쓸 수 있어 소규모 팀에서 별도의 메시지 브로커를 운영할 필요가 없었습니다.
+작업 예약에는 [db-scheduler](https://github.com/kagkarlsson/db-scheduler)를 선택했습니다. 기존 PostgreSQL을 작업 큐로 쓸 수 있어 소규모 팀에서 별도의 메시지 브로커를 운영할 필요가 없었습니다.
 
 <figure class="portfolio-flow">
 <img src="/images/portfolio/instagram-jobs.svg" width="680" height="388" alt="관리 API가 PostgreSQL에 작업을 등록하면 워커가 예약한 단계를 실행합니다. 성공하면 결과를 저장하고, 실패하면 오류를 기록해 재시도하거나 운영자의 재개를 기다립니다.">

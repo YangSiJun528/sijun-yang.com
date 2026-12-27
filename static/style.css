@@ -1175,22 +1175,12 @@ footer li {
     font-weight: var(--font-weight-normal);
 }
 
-.portfolio-facts dd {
-    margin: 0;
-    text-wrap: balance;
+.portfolio-company .portfolio-logo {
+    margin-top: var(--size-xs);
 }
 
-.portfolio-facts {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: var(--size-xs) var(--size-xl);
-    margin: var(--size-lg) 0 0;
-    break-inside: avoid;
-}
-
-.portfolio-facts dt {
-    color: var(--color-text-secondary);
-    font-weight: var(--font-weight-bold);
+.portfolio-employment > div {
+    text-wrap: pretty;
 }
 
 .portfolio-company h4 {
@@ -1201,7 +1191,7 @@ footer li {
     margin-top: var(--size-sm);
 }
 
-.portfolio-project-header {
+.portfolio > .portfolio-project-header {
     align-items: center;
 }
 
@@ -1222,7 +1212,6 @@ footer li {
 @media screen and (max-width: 42rem) {
     .portfolio-logo--project { padding: var(--size-xs); }
     .portfolio-company h3 > span { font-size: var(--font-size-sm); }
-    .portfolio-facts { column-gap: var(--size-md); }
     .portfolio-app figure { max-width: 18rem; }
     .portfolio-company h4 { font-size: var(--font-size-lg); }
     .portfolio-work h5 { font-size: var(--font-size-md); }
