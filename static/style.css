@@ -1155,3 +1155,62 @@ footer li {
         object-fit: contain;
     }
 }
+
+/* Portfolio — continuous reading and API changes */
+.portfolio-company + .portfolio-company {
+    margin-top: var(--size-5xl);
+}
+
+.portfolio-company h3 > span {
+    display: inline-block;
+}
+
+.portfolio-work + .portfolio-work {
+    margin-top: var(--size-3xl);
+}
+
+.portfolio-work > h5 {
+    margin: var(--size-lg) 0 var(--size-sm);
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+}
+
+.portfolio-work h6 {
+    color: var(--color-text);
+}
+
+.portfolio table {
+    max-width: none;
+}
+
+.portfolio :is(td, th) {
+    padding: var(--size-sm) var(--size-md);
+    border-width: 0 0 1px;
+    border-color: var(--color-border);
+    word-break: keep-all;
+}
+
+.portfolio th {
+    color: var(--color-primary-activation);
+    background: #eef2f7;
+}
+
+.portfolio :is(td, th):first-child {
+    width: 22%;
+    font-weight: var(--font-weight-bold);
+}
+
+@media screen and (width > 42rem) {
+    .portfolio-app { grid-template-columns: minmax(0, 1fr) 36%; }
+}
+
+@media screen and (max-width: 42rem) {
+    .portfolio-app figure { max-width: 18rem; }
+    .portfolio :is(td, th) { padding-inline: var(--size-xs); }
+    .portfolio :is(h3, h4, h5) { text-wrap: pretty; }
+}
+
+@media print {
+    .portfolio :is(table, .portfolio-profile, .portfolio-app) { break-inside: avoid; }
+    .portfolio p { orphans: 2; widows: 2; }
+}
