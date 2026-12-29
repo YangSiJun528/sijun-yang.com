@@ -8,7 +8,7 @@ in_search_index = false
 include_in_feeds = false
 
 [extra]
-return_anchor = "instagram"
+return_anchor = "instagram-upload"
 +++
 
 <section class="portfolio-sheet portfolio-sheet--admin" id="admin-comparison" aria-label="IGOTIN 관리자 화면 전후 비교">

@@ -79,6 +79,17 @@
             local("Arial");
 }
 
+/* 굵은 글꼴을 따로 지정하지 않으면 Pretendard가 없는 기기에서 영문이 굵게 나오지 않는다. */
+@font-face {
+    font-family: "pretendard Fallback";
+    font-weight: 700;
+    src:
+            local("Noto Sans KR Bold"),
+            local("Malgun Gothic Bold"),
+            local("Segoe UI Bold"),
+            local("Arial Bold");
+}
+
 
 /* ===========================================
    Global Typography
