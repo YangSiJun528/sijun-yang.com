@@ -1225,6 +1225,7 @@ footer li {
 
 @media print {
     .portfolio :is(.portfolio-profile, .portfolio-app, .portfolio-work > p, .portfolio-repo) { break-inside: avoid; }
+    .portfolio-work[aria-labelledby="logging"] { break-inside: avoid; }
     .portfolio > :is(h2, .portfolio-project-header) + p,
     .portfolio-app { break-after: avoid; }
     .portfolio p { orphans: 2; widows: 2; }
