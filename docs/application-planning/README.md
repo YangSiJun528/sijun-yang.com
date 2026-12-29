@@ -4,7 +4,7 @@
 
 ## 2026년 12월 20일 초안
 
-2026-12-20 검토 기준 · [회사별 요구사항](./companies.md) · [추가 확인 목록](./checklist.md) · [AB180 조사 결과와 편집 제안](./ab180-review.md) · [AB180 사례 근거](./ab180-cases.md)
+2026-12-20 검토 기준 · [회사별 요구사항](./companies.md) · [추가 확인 목록](./checklist.md) · [AB180 조사 결과와 편집 제안](./ab180-review.md) · [AB180 사례 근거](./ab180-cases.md) · [레퍼런스 메모](./references.md)
 
 이 문서는 `codex/ai-development-notes`의 `d3b0506`을 바탕으로 다음 편집 방향을 정리한 메모다. 이력서와 포트폴리오 원문은 그대로 두었다.
 
